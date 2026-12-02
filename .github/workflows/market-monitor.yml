@@ -1,10 +1,15 @@
 # Checks AAPL for a moving-average crossover about every 5 minutes while the
 # US stock market is open, and trades on Alpaca paper (max 3 trades a day).
 #
-# GitHub schedules are in UTC and ignore daylight saving time, so this runs
-# every 5 minutes from 13:00 to 20:59 UTC on weekdays. That covers 9:30 AM -
-# 4:00 PM New York time both in summer and winter. The bot asks Alpaca whether
-# the market is open and does nothing if it isn't (early, late, or holiday).
+# MAIN TRIGGER: an outside scheduler (cron-job.org) calls GitHub's
+# "run workflow" API every 5 minutes on weekdays. GitHub's own schedule
+# (below) is best-effort: in practice it ran about once a day, usually hours
+# late and after the close, so it is kept only as a backup. Setup steps are in
+# README.md under "Automatic monitoring".
+#
+# The bot asks Alpaca whether the market is open and does nothing if it isn't
+# (early, late, or holiday), so extra or late runs are harmless. Each
+# crossover can only ever produce one order.
 #
 # Each check's log line is shown on its run page under the Actions tab, and
 # saved to the `bot-logs` branch as logs/YYYY-MM-DD.log.
@@ -12,9 +17,9 @@
 name: Market monitor
 
 on:
-  schedule:
+  workflow_dispatch: # main trigger: cron-job.org calls this every 5 minutes
+  schedule: # backup only; GitHub often runs this hours late or skips it
     - cron: "*/5 13-20 * * 1-5"
-  workflow_dispatch: # lets you run a check by hand from the Actions tab
 
 concurrency:
   group: market-monitor

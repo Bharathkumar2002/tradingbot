@@ -36,26 +36,65 @@ cp .env.example .env      # then put your Alpaca paper keys in .env
 | `lookback_bars` | `100` | Bars of history downloaded each check |
 | `signal_window_bars` | `3` | Act on a crossover from up to this many bars ago |
 
-## Automatic monitoring (GitHub Actions)
+## Automatic monitoring (GitHub Actions + cron-job.org)
 
-`.github/workflows/market-monitor.yml` runs a check about every 5 minutes on
-weekdays, on GitHub's servers. Your computer and Claude don't need to be on.
-Outside market hours and on holidays each check just stops.
+`.github/workflows/market-monitor.yml` runs one check on GitHub's servers.
+Your computer and Claude don't need to be on. Outside market hours and on
+holidays each check just stops.
 
-**One-time setup:** add your Alpaca keys as repository secrets.
-GitHub → this repo → **Settings** → **Secrets and variables** → **Actions** →
-**New repository secret**: `ALPACA_API_KEY` and `ALPACA_SECRET_KEY`.
+GitHub's built-in schedule is not reliable enough for this. In practice it
+ran about once a day, usually hours late and after the close. So a free
+outside scheduler, [cron-job.org](https://cron-job.org), starts the workflow
+every 5 minutes instead. GitHub's schedule is kept only as a backup.
 
-**Checking results:**
+### One-time setup
+
+**1. Alpaca keys.** GitHub → this repo → **Settings** → **Secrets and
+variables** → **Actions** → **New repository secret**: `ALPACA_API_KEY` and
+`ALPACA_SECRET_KEY`.
+
+**2. A GitHub token that can start the workflow.** GitHub → your profile
+picture → **Settings** → **Developer settings** → **Personal access tokens** →
+**Fine-grained tokens** → **Generate new token**:
+- **Repository access:** Only select repositories → `tradingbot`
+- **Permissions → Repository permissions → Actions:** Read and write
+- **Expiration:** up to 1 year (set a reminder to renew it)
+
+Copy the token (starts with `github_pat_`). It can only start and view
+workflow runs in this repo; it can't read your code changes or your secrets.
+
+**3. The cron-job.org job.** Sign up at cron-job.org → **Create cronjob**:
+
+| Field | Value |
+|---|---|
+| URL | `https://api.github.com/repos/bharathkumar2002/tradingbot/actions/workflows/market-monitor.yml/dispatches` |
+| Schedule | Custom: minutes `*/5`, hours `9-16`, days of week Mon–Fri |
+| Time zone | `America/New_York` |
+| **Advanced** → Request method | `POST` |
+| Advanced → Headers | `Authorization: Bearer <your token>`<br>`Accept: application/vnd.github+json`<br>`X-GitHub-Api-Version: 2022-11-28` |
+| Advanced → Request body | `{"ref": "claude/festive-carson-k6uyki"}` (the repo's default branch) |
+
+Use **Test run** on the job page. A working setup returns HTTP **204**, and a
+new "Market monitor" run appears under the Actions tab within seconds.
+HTTP 401 means the token is wrong; 403 means it lacks Actions write access;
+404 means the URL or token's repository access is wrong; 422 means the
+`ref` branch name is wrong.
+
+Hours 9–16 New York time cover 9:30 AM–4:00 PM; checks before the open and
+after the close stop right away and aren't saved to the log.
+
+### Checking results
+
 - **`bot-logs` branch → `logs/`:** one file per trading day with every check
-  made during market hours, every order placed, and any errors.
+  made during market hours, every order placed, and any errors. A healthy day
+  has a check about every 5 minutes from 9:35 to 4:00.
 - **Actions tab → Market monitor:** each run's page shows that check's log.
+- **cron-job.org → job history:** shows whether each trigger got HTTP 204.
 - **Run a check now:** Actions → Market monitor → **Run workflow**.
 
-GitHub doesn't guarantee schedule timing. When it's busy, checks can start
-late or be skipped, so the real gap is often 5–15 minutes. The bot acts on
-any crossover from the last 3 bars (15 minutes), so a late check still
-catches it. Each crossover can only ever produce one order.
+Each run takes under a minute. The bot acts on any crossover from the last
+3 bars (15 minutes), so a slightly late check still catches it, and each
+crossover can only ever produce one order.
 
 ## Running it yourself
 
