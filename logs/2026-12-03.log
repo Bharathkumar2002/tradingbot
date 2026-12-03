@@ -501,3 +501,13 @@
 2026-12-03 15:45:24 EST INFO GOOGL: No signal.
 2026-12-03 15:45:24 EST INFO META: No crossover at bar 2026-12-03 15:40 | close=629.61 | short 629.50 -> 629.47, long 630.77 -> 630.67
 2026-12-03 15:45:24 EST INFO TSLA: No crossover at bar 2026-12-03 15:40 | close=425.43 | short 425.17 -> 425.09, long 426.59 -> 426.60
+2026-12-03 15:50:38 EST INFO Connecting to Alpaca (paper account)
+2026-12-03 15:50:38 EST INFO Market closes at 16:00. Closing any open bets; no new ones today.
+2026-12-03 15:50:38 EST INFO Closed LONG trade of 1 AAPL: market is about to close
+2026-12-03 15:50:57 EST INFO Waiting for target/stop orders to cancel ({"available":"0","code":40310000,"existing_qty":"13","held_for_orders":"13","message":"insufficient qty available for order (requested: 13, available: 0)","symbol":"GOOGL"})
+2026-12-03 15:50:58 EST INFO Waiting for target/stop orders to cancel ({"available":"0","code":40310000,"existing_qty":"13","held_for_orders":"13","message":"insufficient qty available for order (requested: 13, available: 0)","symbol":"GOOGL"})
+2026-12-03 15:50:59 EST INFO Waiting for target/stop orders to cancel ({"available":"0","code":40310000,"existing_qty":"13","held_for_orders":"13","message":"insufficient qty available for order (requested: 13, available: 0)","symbol":"GOOGL"})
+2026-12-03 15:51:00 EST INFO Waiting for target/stop orders to cancel ({"available":"0","code":40310000,"existing_qty":"13","held_for_orders":"13","message":"insufficient qty available for order (requested: 13, available: 0)","symbol":"GOOGL"})
+2026-12-03 15:51:01 EST INFO Waiting for target/stop orders to cancel ({"available":"0","code":40310000,"existing_qty":"13","held_for_orders":"13","message":"insufficient qty available for order (requested: 13, available: 0)","symbol":"GOOGL"})
+2026-12-03 15:51:02 EST INFO Waiting for target/stop orders to cancel ({"available":"0","code":40310000,"existing_qty":"13","held_for_orders":"13","message":"insufficient qty available for order (requested: 13, available: 0)","symbol":"GOOGL"})
+2026-12-03 15:51:03 EST INFO Closed SHORT trade of 13 GOOGL: market is about to close
