@@ -1,8 +1,17 @@
 # Moving-average crossover bot settings.
 # Edit these values to change what the bot trades. No code changes needed.
 
-# Ticker to trade (must be tradable on Alpaca).
-symbol: AAPL
+# Stocks to watch. Every check looks at each one; a crossover in any of them
+# can open a bet. All must be tradable (and, for DOWN bets, shortable) on
+# Alpaca. Big, heavily traded stocks work best.
+symbols:
+  - AAPL
+  - MSFT
+  - NVDA
+  - AMZN
+  - GOOGL
+  - META
+  - TSLA
 
 # Size of each price bar, in minutes. The bot checks for a crossover after
 # every completed bar during market hours (9:30 AM - 4:00 PM ET).
@@ -13,8 +22,11 @@ bar_minutes: 5
 short_window: 20   # fast average
 long_window: 50    # slow average (must be larger than short_window)
 
-# Shares per bet.
-trade_qty: 1
+# Dollars to risk per bet. The bot buys (or shorts) as many whole shares as
+# it takes for the stop-loss to cost about this much. E.g. AAPL at $346 with
+# a 0.5% stop risks $1.73 a share, so $20 buys 11 shares (~$3,800), and the
+# 1% target then makes about $38.
+risk_per_trade: 20
 
 # Which bets the bot may make:
 #   long  = bet the price goes UP   (on a buy crossover: buy now, sell later)
@@ -23,8 +35,9 @@ allow_long: true
 allow_short: true
 
 # Every bet gets a profit target and a stop-loss, as a % move from the entry
-# price. Whichever is hit first closes the bet. With AAPL near $346, 1% is
-# about $3.46 and 0.5% about $1.73.
+# price. Whichever is hit first closes the bet. A target twice the stop means
+# a win makes about twice risk_per_trade (~$40) and a loss costs about
+# risk_per_trade (~$20).
 take_profit_pct: 1.0
 stop_loss_pct: 0.5
 
@@ -33,8 +46,9 @@ stop_loss_pct: 0.5
 # 10 gives two chances: about 3:50 and 3:55 PM New York time.)
 exit_before_close_minutes: 10
 
-# Most new bets the bot may open in one day. Closing a bet (target, stop,
-# reversal, or end of day) doesn't count.
+# Most new bets the bot may open in one day, across all stocks together.
+# Closing a bet (target, stop, reversal, or end of day) doesn't count.
+# 3 bets x $20 risk = at most about $60 lost in a day.
 max_trades_per_day: 3
 
 # Bars of price history to download each check.

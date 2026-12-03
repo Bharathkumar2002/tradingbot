@@ -1,5 +1,5 @@
-# Checks AAPL for a moving-average crossover about every 5 minutes while the
-# US stock market is open, and trades on Alpaca paper (max 3 trades a day).
+# Checks a watchlist of stocks for moving-average crossovers about every 5
+# minutes while the US market is open, and bets on Alpaca paper (max 3 a day).
 #
 # MAIN TRIGGER: an outside scheduler (cron-job.org) calls GitHub's
 # "run workflow" API every 5 minutes on weekdays. GitHub's own schedule

@@ -1,10 +1,11 @@
 """Intraday moving-average crossover bot for an Alpaca paper account.
 
-Each check downloads recent 5-minute price bars from Alpaca and compares the
-20-bar and 50-bar moving averages. When they cross, the bot bets on the new
-direction: UP (long) on a buy crossover, DOWN (short) on a sell crossover.
-Every bet carries a profit target and a stop-loss, and any open bet is closed
-shortly before the market closes. At most a few new bets are made per day.
+Each check downloads recent 5-minute price bars from Alpaca for every stock
+on the watchlist and compares the 20-bar and 50-bar moving averages. When
+they cross, the bot bets on the new direction: UP (long) on a buy crossover,
+DOWN (short) on a sell crossover. Each bet is sized so its stop-loss costs
+about a fixed dollar amount, carries a profit target, and is closed shortly
+before the market closes. At most a few new bets are made per day in total.
 
 Usage:
     python bot.py --dry-run              # show the current signal, never trade
@@ -40,7 +41,9 @@ from alpaca.trading.requests import (
 )
 from dotenv import load_dotenv
 
-from strategy import Direction, Signal, bracket_prices, find_recent_crossover, plan_trade
+from strategy import (
+    Direction, Signal, bracket_prices, find_recent_crossover, plan_trade, shares_for_risk,
+)
 
 ROOT = Path(__file__).resolve().parent
 MARKET_TZ = ZoneInfo("America/New_York")
@@ -59,11 +62,11 @@ log = logging.getLogger("tradingbot")
 # --------------------------------------------------------------------------
 @dataclass(frozen=True)
 class Config:
-    symbol: str
+    symbols: tuple[str, ...]
     bar_minutes: int
     short_window: int
     long_window: int
-    trade_qty: int
+    risk_per_trade: float
     max_trades_per_day: int
     lookback_bars: int
     signal_window_bars: int
@@ -77,13 +80,16 @@ class Config:
 def load_config(path: Path) -> Config:
     with open(path) as f:
         raw = yaml.safe_load(f) or {}
+    symbols = raw.get("symbols", raw.get("symbol"))
+    if isinstance(symbols, str):
+        symbols = [symbols]
     try:
         cfg = Config(
-            symbol=str(raw["symbol"]).upper().strip(),
+            symbols=tuple(dict.fromkeys(str(s).upper().strip() for s in symbols or [])),
             bar_minutes=int(raw.get("bar_minutes", 5)),
             short_window=int(raw["short_window"]),
             long_window=int(raw["long_window"]),
-            trade_qty=int(raw["trade_qty"]),
+            risk_per_trade=float(raw["risk_per_trade"]),
             max_trades_per_day=int(raw.get("max_trades_per_day", 3)),
             lookback_bars=int(raw.get("lookback_bars", 100)),
             signal_window_bars=int(raw.get("signal_window_bars", 3)),
@@ -97,14 +103,16 @@ def load_config(path: Path) -> Config:
         raise SystemExit(f"config error: missing setting {e} in {path}")
 
     problems = []
+    if not cfg.symbols:
+        problems.append("symbols must list at least one stock")
     if not 1 <= cfg.bar_minutes <= 59:
         problems.append("bar_minutes must be between 1 and 59")
     if cfg.short_window < 1:
         problems.append("short_window must be at least 1")
     if cfg.short_window >= cfg.long_window:
         problems.append("short_window must be smaller than long_window")
-    if cfg.trade_qty < 1:
-        problems.append("trade_qty must be at least 1")
+    if cfg.risk_per_trade <= 0:
+        problems.append("risk_per_trade must be more than 0")
     if cfg.max_trades_per_day < 1:
         problems.append("max_trades_per_day must be at least 1")
     if cfg.lookback_bars < cfg.long_window + 1:
@@ -145,11 +153,11 @@ def load_keys(allow_live: bool) -> tuple[str, str, bool]:
 # --------------------------------------------------------------------------
 # Market data
 # --------------------------------------------------------------------------
-def fetch_closes(cfg: Config, data: StockHistoricalDataClient) -> pd.Series:
+def fetch_closes(cfg: Config, data: StockHistoricalDataClient, symbol: str) -> pd.Series:
     """Closing prices of the latest completed bars during regular hours (ET)."""
     now = datetime.now(timezone.utc)
     request = StockBarsRequest(
-        symbol_or_symbols=cfg.symbol,
+        symbol_or_symbols=symbol,
         timeframe=TimeFrame(cfg.bar_minutes, TimeFrameUnit.Minute),
         start=now - timedelta(days=7),  # covers weekends and holidays
         end=now,
@@ -157,9 +165,9 @@ def fetch_closes(cfg: Config, data: StockHistoricalDataClient) -> pd.Series:
     )
     df = data.get_stock_bars(request).df
     if df.empty:
-        raise RuntimeError(f"Alpaca returned no price bars for {cfg.symbol}")
+        raise RuntimeError(f"Alpaca returned no price bars for {symbol}")
     if isinstance(df.index, pd.MultiIndex):
-        df = df.xs(cfg.symbol, level="symbol")
+        df = df.xs(symbol, level="symbol")
 
     closes = pd.Series(df["close"].to_numpy(), index=df.index.tz_convert(MARKET_TZ))
 
@@ -172,11 +180,11 @@ def fetch_closes(cfg: Config, data: StockHistoricalDataClient) -> pd.Series:
     return closes.tail(cfg.lookback_bars)
 
 
-def latest_price(cfg: Config, data: StockHistoricalDataClient) -> float:
+def latest_price(data: StockHistoricalDataClient, symbol: str) -> float:
     trades = data.get_stock_latest_trade(
-        StockLatestTradeRequest(symbol_or_symbols=cfg.symbol, feed=DataFeed.IEX)
+        StockLatestTradeRequest(symbol_or_symbols=symbol, feed=DataFeed.IEX)
     )
-    return float(trades[cfg.symbol].price)
+    return float(trades[symbol].price)
 
 
 # --------------------------------------------------------------------------
@@ -196,11 +204,11 @@ def current_position(client: TradingClient, symbol: str) -> tuple[Direction | No
     return ("short" if pos.side == PositionSide.SHORT else "long"), qty
 
 
-def trades_today(client: TradingClient, symbol: str) -> int:
-    """Bets this bot opened today (ET) that weren't canceled or rejected."""
+def trades_today(client: TradingClient) -> int:
+    """Bets this bot opened today (ET), in any stock, that weren't canceled or rejected."""
     midnight = datetime.now(MARKET_TZ).replace(hour=0, minute=0, second=0, microsecond=0)
     orders = client.get_orders(
-        GetOrdersRequest(status=QueryOrderStatus.ALL, after=midnight, symbols=[symbol], limit=500)
+        GetOrdersRequest(status=QueryOrderStatus.ALL, after=midnight, limit=500)
     )
     return sum(
         1
@@ -248,20 +256,36 @@ def close_trade(client: TradingClient, symbol: str, why: str) -> bool:
 
 def enter_trade(
     client: TradingClient, data: StockHistoricalDataClient, cfg: Config,
-    direction: Direction, signal: Signal, used: int,
-) -> None:
-    if direction == "short" and not client.get_account().shorting_enabled:
-        log.error("Shorting is not enabled on this Alpaca account. Skipping the DOWN bet.")
-        return
+    symbol: str, direction: Direction, signal: Signal, used: int,
+) -> bool:
+    """Open a bet. Returns True if an order was placed."""
+    account = client.get_account()
+    if direction == "short" and not account.shorting_enabled:
+        log.error("%s: shorting is not enabled on this Alpaca account. Skipping the DOWN bet.", symbol)
+        return False
 
-    price = latest_price(cfg, data)
+    price = latest_price(data, symbol)
     target, stop = bracket_prices(direction, price, cfg.take_profit_pct, cfg.stop_loss_pct)
+    qty = shares_for_risk(price, cfg.stop_loss_pct, cfg.risk_per_trade)
+    if qty < 1:
+        log.info(
+            "%s: one share at %.2f would risk more than $%.0f at a %.2f%% stop. Skipping.",
+            symbol, price, cfg.risk_per_trade, cfg.stop_loss_pct,
+        )
+        return False
+    affordable = int(float(account.buying_power) // price)
+    if affordable < qty:
+        log.warning("%s: only enough buying power for %d of %d shares.", symbol, affordable, qty)
+        qty = affordable
+        if qty < 1:
+            return False
+
     # One crossover = one bet. The ID is tied to the crossover's bar, so
     # checking the same crossover again can't open a second bet.
-    client_order_id = f"{ORDER_PREFIX}{cfg.symbol}-{direction}-{signal.bar_time:%Y%m%dT%H%M}"
+    client_order_id = f"{ORDER_PREFIX}{symbol}-{direction}-{signal.bar_time:%Y%m%dT%H%M}"
     request = MarketOrderRequest(
-        symbol=cfg.symbol,
-        qty=cfg.trade_qty,
+        symbol=symbol,
+        qty=qty,
         side=OrderSide.BUY if direction == "long" else OrderSide.SELL,
         time_in_force=TimeInForce.DAY,
         order_class=OrderClass.BRACKET,
@@ -273,50 +297,45 @@ def enter_trade(
         order = client.submit_order(request)
     except APIError as e:
         if "client_order_id must be unique" in str(e):
-            log.info("A bet on this crossover (%s) was already made. Skipping.", client_order_id)
-            return
+            log.info("%s: a bet on this crossover was already made. Skipping.", symbol)
+            return False
         raise
     log.info(
-        "Opened %s bet (%s): %s %d %s at about %.2f | target %.2f, stop %.2f "
-        "(bet %d of %d today) id=%s status=%s",
-        "UP" if direction == "long" else "DOWN", direction.upper(),
-        "bought" if direction == "long" else "sold short",
-        cfg.trade_qty, cfg.symbol, price, target, stop,
+        "%s: opened %s bet (%s): %s %d shares at about %.2f (~$%s) | "
+        "target %.2f (about +$%.0f), stop %.2f (about -$%.0f) | bet %d of %d today | id=%s status=%s",
+        symbol, "UP" if direction == "long" else "DOWN", direction.upper(),
+        "bought" if direction == "long" else "sold short", qty, price, f"{qty * price:,.0f}",
+        target, abs(target - price) * qty, stop, abs(price - stop) * qty,
         used + 1, cfg.max_trades_per_day, order.id, order.status.value,
     )
+    return True
 
 
 def act_on_signal(
     client: TradingClient, data: StockHistoricalDataClient, cfg: Config,
-    signal: Signal, closing_at: datetime | None,
-) -> None:
-    now = datetime.now(timezone.utc)
-    if closing_at is not None and now >= closing_at - timedelta(minutes=cfg.exit_before_close_minutes):
-        log.info("Market closes at %s. No new bets now.", f"{closing_at.astimezone(MARKET_TZ):%H:%M}")
-        close_trade(client, cfg.symbol, "market is about to close")
-        return
-
+    symbol: str, signal: Signal, used: int,
+) -> bool:
+    """Act on one stock's signal. Returns True if a new bet was opened."""
     action = signal.action
     if action is not None and signal.bar_time.date() != datetime.now(MARKET_TZ).date():
-        log.info("That crossover was on an earlier day. Ignoring it.")
+        log.info("%s: that crossover was on an earlier day. Ignoring it.", symbol)
         action = None
 
-    position, qty = current_position(client, cfg.symbol)
+    position, qty = current_position(client, symbol)
     if position:
-        log.info("Open trade: %s %d %s", position.upper(), qty, cfg.symbol)
+        log.info("%s: open trade: %s %d shares", symbol, position.upper(), qty)
     plan = plan_trade(action, position, cfg.allow_long, cfg.allow_short)
-    log.info(plan.reason)
+    if action is not None or position:
+        log.info("%s: %s", symbol, plan.reason)
 
-    if plan.close_current and not close_trade(client, cfg.symbol, "signal reversed"):
-        return
+    if plan.close_current and not close_trade(client, symbol, "signal reversed"):
+        return False
     if plan.enter is None:
-        return
-
-    used = trades_today(client, cfg.symbol)
+        return False
     if used >= cfg.max_trades_per_day:
-        log.info("Daily limit reached (%d of %d bets). Skipping.", used, cfg.max_trades_per_day)
-        return
-    enter_trade(client, data, cfg, plan.enter, signal, used)
+        log.info("%s: daily limit reached (%d of %d bets). Skipping.", symbol, used, cfg.max_trades_per_day)
+        return False
+    return enter_trade(client, data, cfg, symbol, plan.enter, signal, used)
 
 
 # --------------------------------------------------------------------------
@@ -325,24 +344,43 @@ def act_on_signal(
 def run_once(
     cfg: Config, data: StockHistoricalDataClient, client: TradingClient | None,
     closing_at: datetime | None = None,
-) -> Signal:
-    closes = fetch_closes(cfg, data)
+) -> dict[str, Signal]:
+    """Check every stock on the watchlist once."""
+    if client is not None and closing_at is not None and datetime.now(timezone.utc) >= (
+        closing_at - timedelta(minutes=cfg.exit_before_close_minutes)
+    ):
+        log.info("Market closes at %s. Closing any open bets; no new ones today.",
+                 f"{closing_at.astimezone(MARKET_TZ):%H:%M}")
+        for symbol in cfg.symbols:
+            try:
+                close_trade(client, symbol, "market is about to close")
+            except Exception:
+                log.exception("%s: could not close the trade.", symbol)
+        return {}
+
     log.info(
-        "%s: %d x %d-min bars, %s to %s | %d-bar vs %d-bar average",
-        cfg.symbol, len(closes), cfg.bar_minutes,
-        f"{closes.index[0]:%m-%d %H:%M}", f"{closes.index[-1]:%m-%d %H:%M}",
-        cfg.short_window, cfg.long_window,
+        "Checking %d stocks (%d-min bars, %d-bar vs %d-bar average): %s",
+        len(cfg.symbols), cfg.bar_minutes, cfg.short_window, cfg.long_window,
+        ", ".join(cfg.symbols),
     )
-    signal = find_recent_crossover(
-        closes, cfg.short_window, cfg.long_window, cfg.signal_window_bars
-    )
-    log.info(signal.describe())
+    used = trades_today(client) if client is not None else 0
+    signals: dict[str, Signal] = {}
+    for symbol in cfg.symbols:
+        try:
+            closes = fetch_closes(cfg, data, symbol)
+            signal = find_recent_crossover(
+                closes, cfg.short_window, cfg.long_window, cfg.signal_window_bars
+            )
+            signals[symbol] = signal
+            log.info("%s: %s", symbol, signal.describe())
+            if client is not None and act_on_signal(client, data, cfg, symbol, signal, used):
+                used += 1
+        except Exception:
+            log.exception("%s: check failed; will try again next check.", symbol)
 
     if client is None:
         log.info("Dry run: no orders placed.")
-    else:
-        act_on_signal(client, data, cfg, signal, closing_at)
-    return signal
+    return signals
 
 
 def sleep_until(when: datetime) -> None:

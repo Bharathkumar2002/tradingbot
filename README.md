@@ -1,20 +1,24 @@
 # Intraday moving-average crossover trading bot
 
-Watches one stock all day on an **Alpaca paper account** and bets on the
-direction of the price using a moving-average crossover of **5-minute price
+Watches a **watchlist of 7 big stocks** (AAPL, MSFT, NVDA, AMZN, GOOGL,
+META, TSLA) all day on an **Alpaca paper account** and bets on the direction
+of each one's price using a moving-average crossover of **5-minute price
 bars**:
 
-- **Bet UP (long)** when the 20-bar average (last 100 minutes) crosses
-  **above** the 50-bar average (last ~4 hours): buy 1 share now, sell it later.
+- **Bet UP (long)** when a stock's 20-bar average (last 100 minutes) crosses
+  **above** its 50-bar average (last ~4 hours): buy shares now, sell later.
 - **Bet DOWN (short)** when the 20-bar average crosses **below** the 50-bar
-  average: sell 1 borrowed share now, buy it back later.
+  average: sell borrowed shares now, buy them back later.
+- **About $20 at risk per bet.** The bot buys as many shares as it takes for
+  the stop-loss to cost about $20 (e.g. 11 AAPL shares at $346).
 - **Every bet has a target and a stop-loss:** +1% / −0.5% from the entry
-  price, in the bet's favor / against it. Whichever is hit first closes it.
+  price, i.e. about **+$40 / −$20**. Whichever is hit first closes it.
 - **Opposite crossover:** the open bet is closed and a bet the other way is
   opened.
 - **Nothing held overnight:** any open bet is closed 10 minutes before the
   market closes.
-- **At most 3 new bets a day.** Closing a bet doesn't count.
+- **At most 3 new bets a day, across all stocks.** Closing a bet doesn't
+  count. Worst case is about −$60 a day.
 
 A bet wins only if the price moves its way. A long bet loses when the price
 falls, and a short bet loses when it rises. The stop-loss caps that loss.
@@ -38,17 +42,17 @@ cp .env.example .env      # then put your Alpaca paper keys in .env
 
 | Setting | Default | Meaning |
 |---|---|---|
-| `symbol` | `AAPL` | Stock to trade |
+| `symbols` | 7 big stocks | Stocks to watch |
 | `bar_minutes` | `5` | Size of each price bar |
 | `short_window` | `20` | Fast moving average, in bars |
 | `long_window` | `50` | Slow moving average, in bars |
-| `trade_qty` | `1` | Shares per bet |
+| `risk_per_trade` | `20` | Dollars lost if a bet hits its stop; sets the number of shares |
 | `allow_long` | `true` | Allow bets that the price goes UP |
 | `allow_short` | `true` | Allow bets that the price goes DOWN |
 | `take_profit_pct` | `1.0` | Close a bet in profit after this % move its way |
 | `stop_loss_pct` | `0.5` | Close a bet at a loss after this % move against it |
 | `exit_before_close_minutes` | `10` | Close open bets and stop new ones this long before the close |
-| `max_trades_per_day` | `3` | Most new bets per day |
+| `max_trades_per_day` | `3` | Most new bets per day, all stocks together |
 | `lookback_bars` | `100` | Bars of history downloaded each check |
 | `signal_window_bars` | `3` | Act on a crossover from up to this many bars ago |
 
@@ -130,14 +134,18 @@ New York time.
 - **Market orders with a target and stop attached** (an Alpaca *bracket
   order*). The entry fills within seconds. The target (a limit order) and the
   stop (a stop order) then wait at Alpaca, so they work between checks too.
-- **One bet at a time.** A signal in the same direction as the open bet is
-  ignored. A signal in the opposite direction closes it (canceling its target
+- **Sizing.** Shares = `risk_per_trade` ÷ (price × `stop_loss_pct`),
+  rounded down. A stop is a market order once triggered, so a fast move can
+  cost a little more than $20.
+- **One bet per stock at a time** (up to 3 open at once across stocks). A
+  signal in the same direction as that stock's open bet is ignored. A signal in the opposite direction closes it (canceling its target
   and stop first) and opens the new one.
 - **End of day.** From 10 minutes before the close (3:50 PM New York time on
   normal days, earlier on half days) the bot closes any open bet and opens no
-  new ones. Note this closes the bot's whole position in the stock, so don't
-  hold the same stock by hand in this account.
-- **Daily limit.** The bot counts the bets it opened today (order IDs
+  new ones. Note this closes the bot's whole position in each watchlist
+  stock, so don't hold those stocks by hand in this account. If you remove
+  a stock from the watchlist while it has an open bet, close it by hand.
+- **Daily limit.** The bot counts the bets it opened today in any stock (order IDs
   starting with `macross-`, excluding canceled or rejected ones). Once it
   reaches `max_trades_per_day`, it logs the signal and skips it. Closing a bet
   is always allowed.

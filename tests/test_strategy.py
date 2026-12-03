@@ -124,3 +124,11 @@ def test_short_only_buy_signal_closes_short_but_does_not_go_long():
 def test_bracket_prices_long_and_short():
     assert bracket_prices("long", 100.0, 1.0, 0.5) == (101.0, 99.5)
     assert bracket_prices("short", 100.0, 1.0, 0.5) == (99.0, 100.5)
+
+
+def test_shares_for_risk():
+    from strategy import shares_for_risk
+    # $346 share, 0.5% stop -> $1.73 risk per share -> 11 shares for $20.
+    assert shares_for_risk(346.0, 0.5, 20) == 11
+    assert shares_for_risk(100.0, 0.5, 20) == 40
+    assert shares_for_risk(5000.0, 0.5, 20) == 0

@@ -174,3 +174,12 @@ def bracket_prices(
     if direction == "long":
         return round(price * (1 + tp), 2), round(price * (1 - sl), 2)
     return round(price * (1 - tp), 2), round(price * (1 + sl), 2)
+
+
+def shares_for_risk(price: float, stop_loss_pct: float, risk_dollars: float) -> int:
+    """Whole shares such that hitting the stop loses about `risk_dollars`.
+
+    0 means even one share would risk more than that.
+    """
+    loss_per_share = price * stop_loss_pct / 100
+    return int(risk_dollars // loss_per_share) if loss_per_share > 0 else 0
