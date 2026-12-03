@@ -299,3 +299,22 @@
 2026-12-03 14:35:25 EST INFO GOOGL: No signal.
 2026-12-03 14:35:25 EST INFO META: No crossover at bar 2026-12-03 14:30 | close=628.16 | short 630.03 -> 629.87, long 631.61 -> 631.63
 2026-12-03 14:35:25 EST INFO TSLA: No crossover at bar 2026-12-03 14:30 | close=424.69 | short 427.23 -> 427.06, long 426.85 -> 426.84
+2026-12-03 14:40:28 EST INFO Connecting to Alpaca (paper account)
+2026-12-03 14:40:28 EST INFO Checking 7 stocks (5-min bars, 20-bar vs 50-bar average): AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA
+2026-12-03 14:40:28 EST INFO AAPL: No crossover at bar 2026-12-03 14:35 | close=346.23 | short 345.82 -> 345.85, long 345.53 -> 345.53
+2026-12-03 14:40:28 EST INFO AAPL: open trade: LONG 1 shares
+2026-12-03 14:40:28 EST INFO AAPL: No signal.
+2026-12-03 14:40:28 EST INFO MSFT: SELL: short MA crossed BELOW long MA at bar 2026-12-03 14:30 | close=467.23 | short 467.81 -> 467.73, long 467.73 -> 467.75
+2026-12-03 14:40:28 EST INFO MSFT: Going short.
+2026-12-03 14:40:28 EST INFO MSFT: daily limit reached (3 of 3 bets). Skipping.
+2026-12-03 14:40:28 EST INFO NVDA: No crossover at bar 2026-12-03 14:35 | close=149.03 | short 149.95 -> 149.83, long 150.29 -> 150.30
+2026-12-03 14:40:28 EST INFO NVDA: open trade: SHORT 26 shares
+2026-12-03 14:40:28 EST INFO NVDA: No signal.
+2026-12-03 14:40:28 EST INFO AMZN: SELL: short MA crossed BELOW long MA at bar 2026-12-03 14:30 | close=258.38 | short 259.30 -> 259.19, long 259.18 -> 259.20
+2026-12-03 14:40:28 EST INFO AMZN: Going short.
+2026-12-03 14:40:28 EST INFO AMZN: daily limit reached (3 of 3 bets). Skipping.
+2026-12-03 14:40:28 EST INFO GOOGL: No crossover at bar 2026-12-03 14:35 | close=291.20 | short 290.95 -> 290.96, long 291.10 -> 291.11
+2026-12-03 14:40:28 EST INFO GOOGL: open trade: SHORT 13 shares
+2026-12-03 14:40:28 EST INFO GOOGL: No signal.
+2026-12-03 14:40:28 EST INFO META: No crossover at bar 2026-12-03 14:35 | close=629.67 | short 629.87 -> 629.83, long 631.63 -> 631.65
+2026-12-03 14:40:29 EST INFO TSLA: No crossover at bar 2026-12-03 14:35 | close=425.21 | short 427.06 -> 426.94, long 426.84 -> 426.84
