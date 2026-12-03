@@ -1,8 +1,10 @@
 """Intraday moving-average crossover bot for an Alpaca paper account.
 
-Each check downloads recent 5-minute price bars from Alpaca, compares the
-20-bar and 50-bar moving averages, and places an order if they just crossed,
-up to a daily limit of trades.
+Each check downloads recent 5-minute price bars from Alpaca and compares the
+20-bar and 50-bar moving averages. When they cross, the bot bets on the new
+direction: UP (long) on a buy crossover, DOWN (short) on a sell crossover.
+Every bet carries a profit target and a stop-loss, and any open bet is closed
+shortly before the market closes. At most a few new bets are made per day.
 
 Usage:
     python bot.py --dry-run              # show the current signal, never trade
@@ -27,19 +29,24 @@ import yaml
 from alpaca.common.exceptions import APIError
 from alpaca.data.enums import DataFeed
 from alpaca.data.historical import StockHistoricalDataClient
-from alpaca.data.requests import StockBarsRequest
+from alpaca.data.requests import StockBarsRequest, StockLatestTradeRequest
 from alpaca.data.timeframe import TimeFrame, TimeFrameUnit
 from alpaca.trading.client import TradingClient
-from alpaca.trading.enums import OrderSide, OrderStatus, QueryOrderStatus, TimeInForce
-from alpaca.trading.requests import GetOrdersRequest, MarketOrderRequest
+from alpaca.trading.enums import (
+    OrderClass, OrderSide, OrderStatus, PositionSide, QueryOrderStatus, TimeInForce,
+)
+from alpaca.trading.requests import (
+    GetOrdersRequest, MarketOrderRequest, StopLossRequest, TakeProfitRequest,
+)
 from dotenv import load_dotenv
 
-from strategy import Signal, find_recent_crossover
+from strategy import Direction, Signal, bracket_prices, find_recent_crossover, plan_trade
 
 ROOT = Path(__file__).resolve().parent
 MARKET_TZ = ZoneInfo("America/New_York")
 MARKET_OPEN, MARKET_CLOSE = time(9, 30), time(16, 0)
-# Every order the bot places gets this prefix, so its trades can be counted.
+# Every new bet the bot opens gets an order ID with this prefix, so the day's
+# bets can be counted. Orders that close a bet don't count.
 ORDER_PREFIX = "macross-"
 # Orders that never executed don't count toward the daily limit.
 NOT_A_TRADE = {OrderStatus.CANCELED, OrderStatus.REJECTED, OrderStatus.EXPIRED}
@@ -60,6 +67,11 @@ class Config:
     max_trades_per_day: int
     lookback_bars: int
     signal_window_bars: int
+    allow_long: bool
+    allow_short: bool
+    take_profit_pct: float
+    stop_loss_pct: float
+    exit_before_close_minutes: int
 
 
 def load_config(path: Path) -> Config:
@@ -75,6 +87,11 @@ def load_config(path: Path) -> Config:
             max_trades_per_day=int(raw.get("max_trades_per_day", 3)),
             lookback_bars=int(raw.get("lookback_bars", 100)),
             signal_window_bars=int(raw.get("signal_window_bars", 3)),
+            allow_long=bool(raw.get("allow_long", True)),
+            allow_short=bool(raw.get("allow_short", True)),
+            take_profit_pct=float(raw.get("take_profit_pct", 1.0)),
+            stop_loss_pct=float(raw.get("stop_loss_pct", 0.5)),
+            exit_before_close_minutes=int(raw.get("exit_before_close_minutes", 10)),
         )
     except KeyError as e:
         raise SystemExit(f"config error: missing setting {e} in {path}")
@@ -94,6 +111,14 @@ def load_config(path: Path) -> Config:
         problems.append("lookback_bars must be at least long_window + 1")
     if cfg.signal_window_bars < 1:
         problems.append("signal_window_bars must be at least 1")
+    if not (cfg.allow_long or cfg.allow_short):
+        problems.append("at least one of allow_long and allow_short must be true")
+    if not 0 < cfg.take_profit_pct < 100:
+        problems.append("take_profit_pct must be between 0 and 100")
+    if not 0 < cfg.stop_loss_pct < 100:
+        problems.append("stop_loss_pct must be between 0 and 100")
+    if cfg.exit_before_close_minutes < 0:
+        problems.append("exit_before_close_minutes can't be negative")
     if problems:
         raise SystemExit("config error: " + "; ".join(problems))
     return cfg
@@ -147,27 +172,32 @@ def fetch_closes(cfg: Config, data: StockHistoricalDataClient) -> pd.Series:
     return closes.tail(cfg.lookback_bars)
 
 
+def latest_price(cfg: Config, data: StockHistoricalDataClient) -> float:
+    trades = data.get_stock_latest_trade(
+        StockLatestTradeRequest(symbol_or_symbols=cfg.symbol, feed=DataFeed.IEX)
+    )
+    return float(trades[cfg.symbol].price)
+
+
 # --------------------------------------------------------------------------
 # Trading
 # --------------------------------------------------------------------------
-def held_qty(client: TradingClient, symbol: str) -> float:
+def current_position(client: TradingClient, symbol: str) -> tuple[Direction | None, int]:
+    """("long" or "short" or None, number of shares)."""
     try:
-        return float(client.get_open_position(symbol).qty)
+        pos = client.get_open_position(symbol)
     except APIError as e:
         if getattr(e, "status_code", None) == 404:
-            return 0.0
+            return None, 0
         raise
-
-
-def has_open_order(client: TradingClient, symbol: str, side: OrderSide) -> bool:
-    orders = client.get_orders(
-        GetOrdersRequest(status=QueryOrderStatus.OPEN, symbols=[symbol])
-    )
-    return any(o.side == side for o in orders)
+    qty = abs(int(float(pos.qty)))
+    if qty == 0:
+        return None, 0
+    return ("short" if pos.side == PositionSide.SHORT else "long"), qty
 
 
 def trades_today(client: TradingClient, symbol: str) -> int:
-    """Orders this bot placed today (ET) that weren't canceled or rejected."""
+    """Bets this bot opened today (ET) that weren't canceled or rejected."""
     midnight = datetime.now(MARKET_TZ).replace(hour=0, minute=0, second=0, microsecond=0)
     orders = client.get_orders(
         GetOrdersRequest(status=QueryOrderStatus.ALL, after=midnight, symbols=[symbol], limit=500)
@@ -179,63 +209,122 @@ def trades_today(client: TradingClient, symbol: str) -> int:
     )
 
 
-def act_on_signal(client: TradingClient, cfg: Config, signal: Signal) -> None:
-    if signal.action is None:
-        log.info("Nothing to do.")
-        return
+def close_trade(client: TradingClient, symbol: str, why: str) -> bool:
+    """Cancel the open bet's target/stop orders and close it at market.
 
-    used = trades_today(client, cfg.symbol)
-    if used >= cfg.max_trades_per_day:
-        log.info("Daily limit reached (%d of %d trades). Skipping.", used, cfg.max_trades_per_day)
-        return
-
-    side = OrderSide.BUY if signal.action == "buy" else OrderSide.SELL
-    held = held_qty(client, cfg.symbol)
-
-    if side == OrderSide.BUY:
-        if held >= cfg.trade_qty:
-            log.info("Buy signal, but already holding %g %s. Skipping.", held, cfg.symbol)
-            return
-        qty = cfg.trade_qty - int(held)
+    Returns True once no position is left.
+    """
+    direction, qty = current_position(client, symbol)
+    if direction is None:
+        return True
+    # The target and stop orders reserve the shares, so they must go first.
+    open_orders = client.get_orders(
+        GetOrdersRequest(status=QueryOrderStatus.OPEN, symbols=[symbol], nested=True)
+    )
+    for order in open_orders:
+        for o in [order, *(order.legs or [])]:
+            try:
+                client.cancel_order_by_id(o.id)
+            except APIError:
+                pass  # already filled or canceled
+    for _ in range(10):  # cancels take a moment
+        try:
+            client.close_position(symbol)
+            break
+        except APIError as e:
+            log.info("Waiting for target/stop orders to cancel (%s)", e)
+            time_mod.sleep(1)
     else:
-        if held <= 0:
-            log.info("Sell signal, but no %s shares are held. Skipping (no shorting).", cfg.symbol)
-            return
-        qty = min(cfg.trade_qty, int(held))
+        log.error("Could not close the %s %s trade; will try again next check.", direction, symbol)
+        return False
+    log.info("Closed %s trade of %d %s: %s", direction.upper(), qty, symbol, why)
+    for _ in range(20):  # market orders fill within seconds
+        if current_position(client, symbol)[0] is None:
+            return True
+        time_mod.sleep(1)
+    log.warning("Close order for %s sent but not filled yet.", symbol)
+    return False
 
-    if has_open_order(client, cfg.symbol, side):
-        log.info("An open %s order for %s already exists. Skipping.", side.value, cfg.symbol)
+
+def enter_trade(
+    client: TradingClient, data: StockHistoricalDataClient, cfg: Config,
+    direction: Direction, signal: Signal, used: int,
+) -> None:
+    if direction == "short" and not client.get_account().shorting_enabled:
+        log.error("Shorting is not enabled on this Alpaca account. Skipping the DOWN bet.")
         return
 
-    # One crossover = one order. The id is tied to the crossover's bar, so
-    # checking the same crossover again can't place a duplicate.
-    client_order_id = f"{ORDER_PREFIX}{cfg.symbol}-{signal.action}-{signal.bar_time:%Y%m%dT%H%M}"
+    price = latest_price(cfg, data)
+    target, stop = bracket_prices(direction, price, cfg.take_profit_pct, cfg.stop_loss_pct)
+    # One crossover = one bet. The ID is tied to the crossover's bar, so
+    # checking the same crossover again can't open a second bet.
+    client_order_id = f"{ORDER_PREFIX}{cfg.symbol}-{direction}-{signal.bar_time:%Y%m%dT%H%M}"
     request = MarketOrderRequest(
         symbol=cfg.symbol,
-        qty=qty,
-        side=side,
+        qty=cfg.trade_qty,
+        side=OrderSide.BUY if direction == "long" else OrderSide.SELL,
         time_in_force=TimeInForce.DAY,
+        order_class=OrderClass.BRACKET,
+        take_profit=TakeProfitRequest(limit_price=target),
+        stop_loss=StopLossRequest(stop_price=stop),
         client_order_id=client_order_id,
     )
     try:
         order = client.submit_order(request)
     except APIError as e:
         if "client_order_id must be unique" in str(e):
-            log.info("Order %s was already placed earlier. Skipping.", client_order_id)
+            log.info("A bet on this crossover (%s) was already made. Skipping.", client_order_id)
             return
         raise
     log.info(
-        "Placed %s order for %s %s (trade %d of %d today): id=%s status=%s",
-        side.value.upper(), qty, cfg.symbol, used + 1, cfg.max_trades_per_day,
-        order.id, order.status.value,
+        "Opened %s bet (%s): %s %d %s at about %.2f | target %.2f, stop %.2f "
+        "(bet %d of %d today) id=%s status=%s",
+        "UP" if direction == "long" else "DOWN", direction.upper(),
+        "bought" if direction == "long" else "sold short",
+        cfg.trade_qty, cfg.symbol, price, target, stop,
+        used + 1, cfg.max_trades_per_day, order.id, order.status.value,
     )
+
+
+def act_on_signal(
+    client: TradingClient, data: StockHistoricalDataClient, cfg: Config,
+    signal: Signal, closing_at: datetime | None,
+) -> None:
+    now = datetime.now(timezone.utc)
+    if closing_at is not None and now >= closing_at - timedelta(minutes=cfg.exit_before_close_minutes):
+        log.info("Market closes at %s. No new bets now.", f"{closing_at.astimezone(MARKET_TZ):%H:%M}")
+        close_trade(client, cfg.symbol, "market is about to close")
+        return
+
+    action = signal.action
+    if action is not None and signal.bar_time.date() != datetime.now(MARKET_TZ).date():
+        log.info("That crossover was on an earlier day. Ignoring it.")
+        action = None
+
+    position, qty = current_position(client, cfg.symbol)
+    if position:
+        log.info("Open trade: %s %d %s", position.upper(), qty, cfg.symbol)
+    plan = plan_trade(action, position, cfg.allow_long, cfg.allow_short)
+    log.info(plan.reason)
+
+    if plan.close_current and not close_trade(client, cfg.symbol, "signal reversed"):
+        return
+    if plan.enter is None:
+        return
+
+    used = trades_today(client, cfg.symbol)
+    if used >= cfg.max_trades_per_day:
+        log.info("Daily limit reached (%d of %d bets). Skipping.", used, cfg.max_trades_per_day)
+        return
+    enter_trade(client, data, cfg, plan.enter, signal, used)
 
 
 # --------------------------------------------------------------------------
 # Runner
 # --------------------------------------------------------------------------
 def run_once(
-    cfg: Config, data: StockHistoricalDataClient, client: TradingClient | None
+    cfg: Config, data: StockHistoricalDataClient, client: TradingClient | None,
+    closing_at: datetime | None = None,
 ) -> Signal:
     closes = fetch_closes(cfg, data)
     log.info(
@@ -252,7 +341,7 @@ def run_once(
     if client is None:
         log.info("Dry run: no orders placed.")
     else:
-        act_on_signal(client, cfg, signal)
+        act_on_signal(client, data, cfg, signal, closing_at)
     return signal
 
 
@@ -273,7 +362,7 @@ def run_forever(cfg: Config, data: StockHistoricalDataClient, client: TradingCli
             sleep_until(wake)
             continue
         try:
-            run_once(cfg, data, client)
+            run_once(cfg, data, client, clock.next_close)
         except Exception:
             log.exception("Check failed; will try again next bar.")
         # Wake 30 s after the next bar finishes.
@@ -327,10 +416,14 @@ def main(argv: list[str] | None = None) -> None:
     if args.loop:
         run_forever(cfg, data, client)
         return
-    if args.market_hours_only and not client.get_clock().is_open:
-        log.info("Market is closed right now. Nothing to do.")
+    clock = client.get_clock()
+    if not clock.is_open:
+        if args.market_hours_only:
+            log.info("Market is closed right now. Nothing to do.")
+            return
+        run_once(cfg, data, client)
         return
-    run_once(cfg, data, client)
+    run_once(cfg, data, client, clock.next_close)
 
 
 if __name__ == "__main__":

@@ -114,3 +114,63 @@ def find_recent_crossover(
         if signal.action is not None:
             return signal
     return _signal_at(frame, last)
+
+
+# --------------------------------------------------------------------------
+# Trade planning: what to do with a signal, given the current position
+# --------------------------------------------------------------------------
+Direction = Literal["long", "short"]
+
+# A buy signal is a bet the price goes UP (long); a sell signal is a bet it
+# goes DOWN (short).
+SIGNAL_DIRECTION: dict[Action, Direction] = {"buy": "long", "sell": "short"}
+
+
+@dataclass(frozen=True)
+class Plan:
+    close_current: bool  # close the open trade first
+    enter: Optional[Direction]  # then open a new trade in this direction
+    reason: str
+
+
+def plan_trade(
+    action: Optional[Action],
+    position: Optional[Direction],
+    allow_long: bool,
+    allow_short: bool,
+) -> Plan:
+    """Decide what to do with a signal.
+
+    * No signal: keep whatever is open (its target/stop still apply).
+    * Signal in the same direction as the open trade: keep it.
+    * Signal in the opposite direction: close the open trade, then bet the
+      new way (if that direction is allowed).
+    """
+    if action is None:
+        return Plan(False, None, "No signal.")
+    want = SIGNAL_DIRECTION[action]
+    if position == want:
+        return Plan(False, None, f"Already in a {want} trade. Keeping it.")
+    allowed = allow_long if want == "long" else allow_short
+    close = position is not None
+    if not allowed:
+        why = f"{want.capitalize()} trades are turned off in config.yaml"
+        if close:
+            return Plan(True, None, f"{why}; closing the {position} trade only.")
+        return Plan(False, None, f"{why}. Skipping.")
+    if close:
+        return Plan(True, want, f"Signal reversed: closing the {position} trade, then going {want}.")
+    return Plan(False, want, f"Going {want}.")
+
+
+def bracket_prices(
+    direction: Direction, price: float, take_profit_pct: float, stop_loss_pct: float
+) -> tuple[float, float]:
+    """(target, stop) prices for a trade entered at `price`.
+
+    Long: target above, stop below. Short: target below, stop above.
+    """
+    tp, sl = take_profit_pct / 100, stop_loss_pct / 100
+    if direction == "long":
+        return round(price * (1 + tp), 2), round(price * (1 - sl), 2)
+    return round(price * (1 - tp), 2), round(price * (1 + sl), 2)

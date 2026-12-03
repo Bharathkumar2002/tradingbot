@@ -79,3 +79,48 @@ def test_rejects_too_little_history():
 def test_rejects_short_window_not_smaller():
     with pytest.raises(ValueError):
         detect_crossover(series(range(10)), 4, 4)
+
+
+# --------------------------------------------------------------------------
+# Trade planning
+# --------------------------------------------------------------------------
+from strategy import bracket_prices, plan_trade  # noqa: E402
+
+
+def test_buy_signal_with_no_trade_goes_long():
+    p = plan_trade("buy", None, True, True)
+    assert (p.close_current, p.enter) == (False, "long")
+
+
+def test_sell_signal_with_no_trade_goes_short():
+    p = plan_trade("sell", None, True, True)
+    assert (p.close_current, p.enter) == (False, "short")
+
+
+def test_same_direction_keeps_trade():
+    assert plan_trade("buy", "long", True, True).enter is None
+    assert plan_trade("sell", "short", True, True).close_current is False
+
+
+def test_reversal_closes_and_flips():
+    p = plan_trade("sell", "long", True, True)
+    assert (p.close_current, p.enter) == (True, "short")
+    p = plan_trade("buy", "short", True, True)
+    assert (p.close_current, p.enter) == (True, "long")
+
+
+def test_no_signal_keeps_open_trade():
+    p = plan_trade(None, "short", True, True)
+    assert (p.close_current, p.enter) == (False, None)
+
+
+def test_short_only_buy_signal_closes_short_but_does_not_go_long():
+    p = plan_trade("buy", "short", allow_long=False, allow_short=True)
+    assert (p.close_current, p.enter) == (True, None)
+    p = plan_trade("buy", None, allow_long=False, allow_short=True)
+    assert (p.close_current, p.enter) == (False, None)
+
+
+def test_bracket_prices_long_and_short():
+    assert bracket_prices("long", 100.0, 1.0, 0.5) == (101.0, 99.5)
+    assert bracket_prices("short", 100.0, 1.0, 0.5) == (99.0, 100.5)

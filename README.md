@@ -1,12 +1,23 @@
 # Intraday moving-average crossover trading bot
 
-Watches one stock all day on an **Alpaca paper account** and trades on a
-moving-average crossover of **5-minute price bars**:
+Watches one stock all day on an **Alpaca paper account** and bets on the
+direction of the price using a moving-average crossover of **5-minute price
+bars**:
 
-- **Buy** when the 20-bar average (last 100 minutes) crosses **above** the
-  50-bar average (last ~4 hours).
-- **Sell** when the 20-bar average crosses **below** the 50-bar average.
-- **At most 3 trades a day.** Buys and sells both count.
+- **Bet UP (long)** when the 20-bar average (last 100 minutes) crosses
+  **above** the 50-bar average (last ~4 hours): buy 1 share now, sell it later.
+- **Bet DOWN (short)** when the 20-bar average crosses **below** the 50-bar
+  average: sell 1 borrowed share now, buy it back later.
+- **Every bet has a target and a stop-loss:** +1% / −0.5% from the entry
+  price, in the bet's favor / against it. Whichever is hit first closes it.
+- **Opposite crossover:** the open bet is closed and a bet the other way is
+  opened.
+- **Nothing held overnight:** any open bet is closed 10 minutes before the
+  market closes.
+- **At most 3 new bets a day.** Closing a bet doesn't count.
+
+A bet wins only if the price moves its way. A long bet loses when the price
+falls, and a short bet loses when it rises. The stop-loss caps that loss.
 
 A crossover needs two consecutive bars. On one bar the short average is on
 one side of the long average, and on the next bar it's on the other side.
@@ -31,8 +42,13 @@ cp .env.example .env      # then put your Alpaca paper keys in .env
 | `bar_minutes` | `5` | Size of each price bar |
 | `short_window` | `20` | Fast moving average, in bars |
 | `long_window` | `50` | Slow moving average, in bars |
-| `trade_qty` | `1` | Shares per trade (and the most the bot will hold) |
-| `max_trades_per_day` | `3` | Daily order limit |
+| `trade_qty` | `1` | Shares per bet |
+| `allow_long` | `true` | Allow bets that the price goes UP |
+| `allow_short` | `true` | Allow bets that the price goes DOWN |
+| `take_profit_pct` | `1.0` | Close a bet in profit after this % move its way |
+| `stop_loss_pct` | `0.5` | Close a bet at a loss after this % move against it |
+| `exit_before_close_minutes` | `10` | Close open bets and stop new ones this long before the close |
+| `max_trades_per_day` | `3` | Most new bets per day |
 | `lookback_bars` | `100` | Bars of history downloaded each check |
 | `signal_window_bars` | `3` | Act on a crossover from up to this many bars ago |
 
@@ -86,7 +102,7 @@ after the close stop right away and aren't saved to the log.
 ### Checking results
 
 - **`bot-logs` branch → `logs/`:** one file per trading day with every check
-  made during market hours, every order placed, and any errors. A healthy day
+  made during market hours, every bet opened or closed, and any errors. A healthy day
   has a check about every 5 minutes from 9:35 to 4:00.
 - **Actions tab → Market monitor:** each run's page shows that check's log.
 - **cron-job.org → job history:** shows whether each trigger got HTTP 204.
@@ -109,17 +125,27 @@ New York time.
 
 ## How it behaves
 
-- **Only finished bars count.** The bar that's still forming is ignored.
-- **Market orders.** They fill within seconds during market hours.
-- **Holds at most `trade_qty` shares.** A buy signal while already holding is
-  skipped. A sell signal sells what it holds, never more, so it never
-  short-sells.
-- **Daily limit.** The bot counts its own orders placed today (those whose ID
-  starts with `macross-`, excluding canceled or rejected ones). Once it
-  reaches `max_trades_per_day`, it logs the signal and skips it.
-- **No duplicate orders.** Each order's ID is tied to the bar where the
-  crossover happened, so checking the same crossover twice places one order.
-- **Positions are held overnight.** The bot doesn't sell at the close.
+- **Only finished bars count.** The bar that's still forming is ignored, and
+  so is a crossover from an earlier day.
+- **Market orders with a target and stop attached** (an Alpaca *bracket
+  order*). The entry fills within seconds. The target (a limit order) and the
+  stop (a stop order) then wait at Alpaca, so they work between checks too.
+- **One bet at a time.** A signal in the same direction as the open bet is
+  ignored. A signal in the opposite direction closes it (canceling its target
+  and stop first) and opens the new one.
+- **End of day.** From 10 minutes before the close (3:50 PM New York time on
+  normal days, earlier on half days) the bot closes any open bet and opens no
+  new ones. Note this closes the bot's whole position in the stock, so don't
+  hold the same stock by hand in this account.
+- **Daily limit.** The bot counts the bets it opened today (order IDs
+  starting with `macross-`, excluding canceled or rejected ones). Once it
+  reaches `max_trades_per_day`, it logs the signal and skips it. Closing a bet
+  is always allowed.
+- **No duplicate bets.** Each bet's order ID is tied to the bar where the
+  crossover happened, so one crossover can open at most one bet, even after a
+  stop-loss closes it.
+- **Short bets** need shorting enabled on the Alpaca account. Paper accounts
+  have it on by default.
 - **Paper trading only by default.** `ALPACA_PAPER=false` (real money) is
   refused unless you also pass `--allow-live`.
 

@@ -13,10 +13,28 @@ bar_minutes: 5
 short_window: 20   # fast average
 long_window: 50    # slow average (must be larger than short_window)
 
-# Shares per trade. The bot never holds more than this many shares.
+# Shares per bet.
 trade_qty: 1
 
-# Most orders the bot may place in one day (buys and sells both count).
+# Which bets the bot may make:
+#   long  = bet the price goes UP   (on a buy crossover: buy now, sell later)
+#   short = bet the price goes DOWN (on a sell crossover: sell now, buy back later)
+allow_long: true
+allow_short: true
+
+# Every bet gets a profit target and a stop-loss, as a % move from the entry
+# price. Whichever is hit first closes the bet. With AAPL near $346, 1% is
+# about $3.46 and 0.5% about $1.73.
+take_profit_pct: 1.0
+stop_loss_pct: 0.5
+
+# Close any open bet this many minutes before the market closes, and open no
+# new bets then. Nothing is held overnight. (Checks run every 5 minutes, so
+# 10 gives two chances: about 3:50 and 3:55 PM New York time.)
+exit_before_close_minutes: 10
+
+# Most new bets the bot may open in one day. Closing a bet (target, stop,
+# reversal, or end of day) doesn't count.
 max_trades_per_day: 3
 
 # Bars of price history to download each check.
