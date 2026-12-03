@@ -214,3 +214,7 @@
 2026-12-03 13:50:31 EST INFO AAPL: 100 x 5-min bars, 12-02 12:00 to 12-03 13:45 | 20-bar vs 50-bar average
 2026-12-03 13:50:31 EST INFO BUY: short MA crossed ABOVE long MA at bar 2026-12-03 13:35 | close=345.44 | short 345.61 -> 345.63, long 345.63 -> 345.52
 2026-12-03 13:50:31 EST INFO Buy signal, but already holding 1 AAPL. Skipping.
+2026-12-03 13:55:26 EST INFO Connecting to Alpaca (paper account)
+2026-12-03 13:55:26 EST INFO AAPL: 100 x 5-min bars, 12-02 12:05 to 12-03 13:50 | 20-bar vs 50-bar average
+2026-12-03 13:55:26 EST INFO No crossover at bar 2026-12-03 13:50 | close=345.55 | short 345.65 -> 345.65, long 345.46 -> 345.45
+2026-12-03 13:55:26 EST INFO Nothing to do.
