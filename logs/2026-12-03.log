@@ -227,3 +227,8 @@
 2026-12-03 14:05:26 EST INFO No crossover at bar 2026-12-03 14:00 | close=345.92 | short 345.64 -> 345.64, long 345.46 -> 345.49
 2026-12-03 14:05:26 EST INFO Open trade: LONG 1 AAPL
 2026-12-03 14:05:26 EST INFO No signal.
+2026-12-03 14:10:27 EST INFO Connecting to Alpaca (paper account)
+2026-12-03 14:10:28 EST INFO AAPL: 100 x 5-min bars, 12-02 12:20 to 12-03 14:05 | 20-bar vs 50-bar average
+2026-12-03 14:10:28 EST INFO No crossover at bar 2026-12-03 14:05 | close=346.11 | short 345.64 -> 345.66, long 345.49 -> 345.51
+2026-12-03 14:10:28 EST INFO Open trade: LONG 1 AAPL
+2026-12-03 14:10:28 EST INFO No signal.
