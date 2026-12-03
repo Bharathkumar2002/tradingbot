@@ -34,3 +34,7 @@
 2026-12-03 10:10:36 EST INFO AAPL: 100 x 5-min bars, 12-01 14:50 to 12-03 10:05 | 20-bar vs 50-bar average
 2026-12-03 10:10:36 EST INFO No crossover at bar 2026-12-03 10:05 | close=345.98 | short 349.60 -> 349.30, long 350.76 -> 350.65
 2026-12-03 10:10:36 EST INFO Nothing to do.
+2026-12-03 10:15:31 EST INFO Connecting to Alpaca (paper account)
+2026-12-03 10:15:31 EST INFO AAPL: 100 x 5-min bars, 12-01 14:55 to 12-03 10:10 | 20-bar vs 50-bar average
+2026-12-03 10:15:31 EST INFO No crossover at bar 2026-12-03 10:10 | close=346.48 | short 349.30 -> 349.02, long 350.65 -> 350.54
+2026-12-03 10:15:31 EST INFO Nothing to do.
