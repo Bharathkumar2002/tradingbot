@@ -511,3 +511,5 @@
 2026-12-03 15:51:01 EST INFO Waiting for target/stop orders to cancel ({"available":"0","code":40310000,"existing_qty":"13","held_for_orders":"13","message":"insufficient qty available for order (requested: 13, available: 0)","symbol":"GOOGL"})
 2026-12-03 15:51:02 EST INFO Waiting for target/stop orders to cancel ({"available":"0","code":40310000,"existing_qty":"13","held_for_orders":"13","message":"insufficient qty available for order (requested: 13, available: 0)","symbol":"GOOGL"})
 2026-12-03 15:51:03 EST INFO Closed SHORT trade of 13 GOOGL: market is about to close
+2026-12-03 15:55:30 EST INFO Connecting to Alpaca (paper account)
+2026-12-03 15:55:31 EST INFO Market closes at 16:00. Closing any open bets; no new ones today.
