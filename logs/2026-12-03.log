@@ -14,3 +14,7 @@
 2026-12-03 09:45:39 EST INFO AAPL: 100 x 5-min bars, 12-01 14:25 to 12-03 09:40 | 20-bar vs 50-bar average
 2026-12-03 09:45:39 EST INFO SELL: short MA crossed BELOW long MA at bar 2026-12-03 09:35 | close=346.93 | short 351.56 -> 351.32, long 351.43 -> 351.34
 2026-12-03 09:45:39 EST INFO Sell signal, but no AAPL shares are held. Skipping (no shorting).
+2026-12-03 09:50:31 EST INFO Connecting to Alpaca (paper account)
+2026-12-03 09:50:32 EST INFO AAPL: 100 x 5-min bars, 12-01 14:30 to 12-03 09:45 | 20-bar vs 50-bar average
+2026-12-03 09:50:32 EST INFO SELL: short MA crossed BELOW long MA at bar 2026-12-03 09:35 | close=346.93 | short 351.56 -> 351.32, long 351.43 -> 351.34
+2026-12-03 09:50:32 EST INFO Sell signal, but no AAPL shares are held. Skipping (no shorting).
