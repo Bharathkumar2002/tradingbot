@@ -89,3 +89,4 @@
 2026-12-04 10:05:23 EST INFO GOOGL: daily limit reached (3 of 3 bets). Skipping.
 2026-12-04 10:05:23 EST INFO META: No crossover at bar 2026-12-04 10:00 | close=633.63 | short 633.04 -> 633.21, long 631.42 -> 631.43
 2026-12-04 10:05:23 EST INFO TSLA: No crossover at bar 2026-12-04 10:00 | close=410.48 | short 422.29 -> 421.61, long 425.05 -> 424.72
+2026-12-04 10:10:30 EST INFO Connecting to Alpaca (paper account)
