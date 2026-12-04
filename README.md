@@ -116,6 +116,27 @@ Each run takes under a minute. The bot acts on any crossover from the last
 3 bars (15 minutes), so a slightly late check still catches it, and each
 crossover can only ever produce one order.
 
+## Dashboard
+
+A live summary of the account in your browser: balance, cash and buying
+power; profit today, this week and this month; open bets with their target
+and stop-loss; every bet this month and how it ended (hit target, hit stop,
+or closed by the bot); the last 7 days of orders; and a 30-day balance chart.
+It reads straight from Alpaca, so it also shows targets and stops that fill
+between the bot's checks, and it refreshes itself every 30 seconds. It only
+reads; it never places orders.
+
+Run it on your own computer, in this folder, with your keys in `.env`
+(see Setup):
+
+```bash
+pip install -r requirements-dashboard.txt
+streamlit run dashboard.py
+```
+
+It opens at http://localhost:8501. Times can be shown in India (IST) or
+New York time from the sidebar.
+
 ## Running it yourself
 
 ```bash
