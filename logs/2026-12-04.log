@@ -1,1 +1,10 @@
 2026-12-04 02:41:03 EST ERROR check failed before logging; see run 47291066411
+2026-12-04 09:30:27 EST INFO Connecting to Alpaca (paper account)
+2026-12-04 09:30:27 EST INFO Checking 7 stocks (5-min bars, 20-bar vs 50-bar average): AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA
+2026-12-04 09:30:27 EST INFO AAPL: No crossover at bar 2026-12-03 15:55 | close=346.83 | short 346.09 -> 346.12, long 345.79 -> 345.82
+2026-12-04 09:30:27 EST INFO MSFT: No crossover at bar 2026-12-03 15:55 | close=467.13 | short 467.41 -> 467.38, long 467.90 -> 467.89
+2026-12-04 09:30:27 EST INFO NVDA: No crossover at bar 2026-12-03 15:55 | close=150.50 | short 149.45 -> 149.49, long 150.15 -> 150.14
+2026-12-04 09:30:27 EST INFO AMZN: No crossover at bar 2026-12-03 15:55 | close=258.72 | short 258.61 -> 258.62, long 259.24 -> 259.23
+2026-12-04 09:30:27 EST INFO GOOGL: No crossover at bar 2026-12-03 15:55 | close=291.66 | short 291.02 -> 291.05, long 291.12 -> 291.13
+2026-12-04 09:30:27 EST INFO META: No crossover at bar 2026-12-03 15:55 | close=627.40 | short 629.40 -> 629.32, long 630.46 -> 630.36
+2026-12-04 09:30:27 EST INFO TSLA: No crossover at bar 2026-12-03 15:55 | close=424.71 | short 424.86 -> 424.77, long 426.54 -> 426.43
