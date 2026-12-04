@@ -17,3 +17,16 @@
 2026-12-04 09:35:31 EST INFO GOOGL: No crossover at bar 2026-12-04 09:30 | close=293.55 | short 291.05 -> 291.18, long 291.13 -> 291.18
 2026-12-04 09:35:31 EST INFO META: No crossover at bar 2026-12-04 09:30 | close=650.87 | short 629.32 -> 630.44, long 630.36 -> 630.73
 2026-12-04 09:35:32 EST INFO TSLA: No crossover at bar 2026-12-04 09:30 | close=420.61 | short 424.77 -> 424.47, long 426.43 -> 426.27
+2026-12-04 09:40:30 EST INFO Connecting to Alpaca (paper account)
+2026-12-04 09:40:30 EST INFO Checking 7 stocks (5-min bars, 20-bar vs 50-bar average): AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA
+2026-12-04 09:40:30 EST INFO AAPL: No crossover at bar 2026-12-04 09:35 | close=349.94 | short 346.32 -> 346.50, long 345.92 -> 346.02
+2026-12-04 09:40:31 EST INFO MSFT: No crossover at bar 2026-12-04 09:35 | close=453.77 | short 466.82 -> 466.16, long 467.65 -> 467.36
+2026-12-04 09:40:31 EST INFO NVDA: No crossover at bar 2026-12-04 09:35 | close=138.91 | short 149.04 -> 148.52, long 149.94 -> 149.69
+2026-12-04 09:40:31 EST INFO AMZN: No crossover at bar 2026-12-04 09:35 | close=257.34 | short 258.64 -> 258.59, long 259.23 -> 259.19
+2026-12-04 09:40:31 EST INFO GOOGL: BUY: short MA crossed ABOVE long MA at bar 2026-12-04 09:35 | close=292.69 | short 291.18 -> 291.29, long 291.18 -> 291.22
+2026-12-04 09:40:31 EST INFO GOOGL: Going long.
+2026-12-04 09:40:31 EST INFO GOOGL: opened UP bet (LONG): bought 13 shares at about 292.24 (~$3,799) | target 295.16 (about +$38), stop 290.78 (about -$19) | bet 1 of 3 today | id=9d96294b-8639-4016-8b8c-140b822fe981 status=pending_new
+2026-12-04 09:40:31 EST INFO META: BUY: short MA crossed ABOVE long MA at bar 2026-12-04 09:35 | close=646.10 | short 630.44 -> 631.34, long 630.73 -> 631.02
+2026-12-04 09:40:31 EST INFO META: Going long.
+2026-12-04 09:40:32 EST INFO META: opened UP bet (LONG): bought 6 shares at about 644.99 (~$3,870) | target 651.44 (about +$39), stop 641.77 (about -$19) | bet 2 of 3 today | id=8867f1d8-015e-4992-ab5d-6a79c2a68808 status=pending_new
+2026-12-04 09:40:32 EST INFO TSLA: No crossover at bar 2026-12-04 09:35 | close=420.93 | short 424.47 -> 424.26, long 426.27 -> 426.12
