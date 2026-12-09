@@ -81,3 +81,18 @@
 2026-12-09 10:05:27 EST INFO GOOGL: No crossover at bar 2026-12-09 10:00 | close=284.54 | short 285.18 -> 285.09, long 286.06 -> 286.02
 2026-12-09 10:05:27 EST INFO META: No crossover at bar 2026-12-09 10:00 | close=659.18 | short 661.30 -> 661.09, long 663.09 -> 662.97
 2026-12-09 10:05:27 EST INFO TSLA: No crossover at bar 2026-12-09 10:00 | close=357.27 | short 362.71 -> 362.48, long 360.53 -> 360.54
+2026-12-09 10:10:27 EST INFO Connecting to Alpaca (paper account)
+2026-12-09 10:10:28 EST INFO Checking 7 stocks (5-min bars, 20-bar vs 50-bar average): AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA
+2026-12-09 10:10:28 EST INFO AAPL: No crossover at bar 2026-12-09 10:05 | close=352.65 | short 352.74 -> 352.73, long 352.52 -> 352.53
+2026-12-09 10:10:28 EST INFO MSFT: SELL: short MA crossed BELOW long MA at bar 2026-12-09 10:00 | close=464.16 | short 473.49 -> 472.83, long 473.47 -> 473.36
+2026-12-09 10:10:28 EST INFO MSFT: open trade: SHORT 8 shares
+2026-12-09 10:10:28 EST INFO MSFT: Already in a short trade. Keeping it.
+2026-12-09 10:10:28 EST INFO NVDA: BUY: short MA crossed ABOVE long MA at bar 2026-12-09 09:55 | close=132.01 | short 130.78 -> 130.85, long 130.80 -> 130.84
+2026-12-09 10:10:28 EST INFO NVDA: open trade: LONG 30 shares
+2026-12-09 10:10:28 EST INFO NVDA: Already in a long trade. Keeping it.
+2026-12-09 10:10:28 EST INFO AMZN: SELL: short MA crossed BELOW long MA at bar 2026-12-09 09:55 | close=259.73 | short 259.90 -> 259.88, long 259.88 -> 259.89
+2026-12-09 10:10:28 EST INFO AMZN: open trade: SHORT 15 shares
+2026-12-09 10:10:28 EST INFO AMZN: Already in a short trade. Keeping it.
+2026-12-09 10:10:28 EST INFO GOOGL: No crossover at bar 2026-12-09 10:05 | close=284.56 | short 285.09 -> 285.01, long 286.02 -> 285.98
+2026-12-09 10:10:28 EST INFO META: No crossover at bar 2026-12-09 10:05 | close=660.35 | short 661.09 -> 660.93, long 662.97 -> 662.93
+2026-12-09 10:10:28 EST INFO TSLA: No crossover at bar 2026-12-09 10:05 | close=358.78 | short 362.48 -> 362.36, long 360.54 -> 360.59
