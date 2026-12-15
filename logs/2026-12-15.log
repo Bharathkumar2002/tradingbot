@@ -326,3 +326,16 @@
 2026-12-15 12:20:28 EST INFO GOOGL: No crossover at bar 2026-12-15 12:15 | close=265.38 | short 266.03 -> 266.00, long 267.07 -> 267.01
 2026-12-15 12:20:29 EST INFO META: No crossover at bar 2026-12-15 12:15 | close=669.52 | short 671.26 -> 671.29, long 667.36 -> 667.49
 2026-12-15 12:20:29 EST INFO TSLA: No crossover at bar 2026-12-15 12:15 | close=368.94 | short 369.08 -> 369.03, long 368.92 -> 368.98
+2026-12-15 12:25:17 EST INFO Connecting to Alpaca (paper account)
+2026-12-15 12:25:17 EST INFO Checking 7 stocks (5-min bars, 20-bar vs 50-bar average): AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA
+2026-12-15 12:25:17 EST INFO AAPL: No crossover at bar 2026-12-15 12:20 | close=329.63 | short 329.73 -> 329.76, long 330.73 -> 330.67
+2026-12-15 12:25:17 EST INFO MSFT: No crossover at bar 2026-12-15 12:20 | close=424.18 | short 426.93 -> 426.71, long 429.02 -> 428.88
+2026-12-15 12:25:17 EST INFO NVDA: No crossover at bar 2026-12-15 12:20 | close=121.47 | short 121.49 -> 121.52, long 122.86 -> 122.77
+2026-12-15 12:25:17 EST INFO AMZN: SELL: short MA crossed BELOW long MA at bar 2026-12-15 12:10 | close=253.92 | short 254.64 -> 254.59, long 254.62 -> 254.61
+2026-12-15 12:25:17 EST INFO AMZN: open trade: SHORT 15 shares
+2026-12-15 12:25:17 EST INFO AMZN: Already in a short trade. Keeping it.
+2026-12-15 12:25:17 EST INFO GOOGL: No crossover at bar 2026-12-15 12:20 | close=265.31 | short 266.00 -> 265.94, long 267.01 -> 266.94
+2026-12-15 12:25:17 EST INFO META: No crossover at bar 2026-12-15 12:20 | close=668.75 | short 671.29 -> 671.22, long 667.49 -> 667.61
+2026-12-15 12:25:17 EST INFO TSLA: SELL: short MA crossed BELOW long MA at bar 2026-12-15 12:20 | close=369.36 | short 369.03 -> 368.99, long 368.98 -> 369.04
+2026-12-15 12:25:18 EST INFO TSLA: Going short.
+2026-12-15 12:25:18 EST INFO TSLA: opened DOWN bet (SHORT): sold short 10 shares at about 369.50 (~$3,695) | target 365.81 (about +$37), stop 371.35 (about -$19) | bet 3 of 3 today | id=4829c2c9-455c-4f22-b377-7da9669437af status=pending_new
