@@ -697,3 +697,12 @@
 2026-12-16 15:00:36 EST INFO GOOGL: No crossover at bar 2026-12-16 14:55 | close=266.24 | short 265.19 -> 265.34, long 263.54 -> 263.66
 2026-12-16 15:00:36 EST INFO META: No crossover at bar 2026-12-16 14:55 | close=677.29 | short 673.16 -> 673.74, long 669.26 -> 669.48
 2026-12-16 15:00:36 EST INFO TSLA: No crossover at bar 2026-12-16 14:55 | close=366.82 | short 366.33 -> 366.55, long 363.82 -> 363.89
+2026-12-16 15:05:27 EST INFO Connecting to Alpaca (paper account)
+2026-12-16 15:05:27 EST INFO Checking 7 stocks (5-min bars, 20-bar vs 50-bar average): AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA
+2026-12-16 15:05:27 EST INFO AAPL: No crossover at bar 2026-12-16 15:00 | close=327.23 | short 327.19 -> 327.22, long 325.98 -> 326.03
+2026-12-16 15:05:28 EST INFO MSFT: No crossover at bar 2026-12-16 15:00 | close=425.52 | short 424.54 -> 424.63, long 423.75 -> 423.84
+2026-12-16 15:05:28 EST INFO NVDA: No crossover at bar 2026-12-16 15:00 | close=123.18 | short 121.93 -> 122.07, long 120.53 -> 120.59
+2026-12-16 15:05:28 EST INFO AMZN: No crossover at bar 2026-12-16 15:00 | close=249.93 | short 249.62 -> 249.69, long 248.55 -> 248.60
+2026-12-16 15:05:28 EST INFO GOOGL: No crossover at bar 2026-12-16 15:00 | close=266.20 | short 265.34 -> 265.48, long 263.66 -> 263.77
+2026-12-16 15:05:28 EST INFO META: No crossover at bar 2026-12-16 15:00 | close=677.86 | short 673.74 -> 674.35, long 669.48 -> 669.69
+2026-12-16 15:05:28 EST INFO TSLA: No crossover at bar 2026-12-16 15:00 | close=368.24 | short 366.55 -> 366.80, long 363.89 -> 363.96
