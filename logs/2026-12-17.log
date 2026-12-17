@@ -568,3 +568,16 @@
 2026-12-17 13:40:24 EST INFO TSLA: SELL: short MA crossed BELOW long MA at bar 2026-12-17 13:30 | close=376.97 | short 376.81 -> 376.75, long 376.57 -> 376.81
 2026-12-17 13:40:24 EST INFO TSLA: open trade: SHORT 10 shares
 2026-12-17 13:40:24 EST INFO TSLA: Already in a short trade. Keeping it.
+2026-12-17 13:45:33 EST INFO Connecting to Alpaca (paper account)
+2026-12-17 13:45:33 EST INFO Checking 7 stocks (5-min bars, 20-bar vs 50-bar average): AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA
+2026-12-17 13:45:34 EST INFO AAPL: No crossover at bar 2026-12-17 13:40 | close=328.81 | short 329.31 -> 329.32, long 328.13 -> 328.19
+2026-12-17 13:45:34 EST INFO AAPL: open trade: LONG 12 shares
+2026-12-17 13:45:34 EST INFO AAPL: No signal.
+2026-12-17 13:45:34 EST INFO MSFT: No crossover at bar 2026-12-17 13:40 | close=440.47 | short 440.73 -> 440.70, long 439.06 -> 439.18
+2026-12-17 13:45:35 EST INFO NVDA: No crossover at bar 2026-12-17 13:40 | close=137.34 | short 136.55 -> 136.61, long 135.19 -> 135.30
+2026-12-17 13:45:35 EST INFO AMZN: No crossover at bar 2026-12-17 13:40 | close=259.11 | short 259.43 -> 259.44, long 258.48 -> 258.57
+2026-12-17 13:45:35 EST INFO GOOGL: No crossover at bar 2026-12-17 13:40 | close=279.53 | short 278.19 -> 278.27, long 277.31 -> 277.47
+2026-12-17 13:45:35 EST INFO META: No crossover at bar 2026-12-17 13:40 | close=708.69 | short 708.16 -> 708.23, long 704.82 -> 705.20
+2026-12-17 13:45:35 EST INFO TSLA: SELL: short MA crossed BELOW long MA at bar 2026-12-17 13:30 | close=376.97 | short 376.81 -> 376.75, long 376.57 -> 376.81
+2026-12-17 13:45:35 EST INFO TSLA: open trade: SHORT 10 shares
+2026-12-17 13:45:35 EST INFO TSLA: Already in a short trade. Keeping it.
