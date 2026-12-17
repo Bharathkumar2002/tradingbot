@@ -221,3 +221,16 @@
 2026-12-17 11:10:31 EST INFO GOOGL: No crossover at bar 2026-12-17 11:05 | close=277.86 | short 275.26 -> 275.87, long 269.51 -> 269.80
 2026-12-17 11:10:31 EST INFO META: No crossover at bar 2026-12-17 11:05 | close=700.72 | short 700.54 -> 701.70, long 685.69 -> 686.39
 2026-12-17 11:10:31 EST INFO TSLA: No crossover at bar 2026-12-17 11:05 | close=376.57 | short 376.59 -> 377.24, long 370.64 -> 370.90
+2026-12-17 11:15:25 EST INFO Connecting to Alpaca (paper account)
+2026-12-17 11:15:26 EST INFO Checking 7 stocks (5-min bars, 20-bar vs 50-bar average): AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA
+2026-12-17 11:15:26 EST INFO AAPL: BUY: short MA crossed ABOVE long MA at bar 2026-12-17 11:10 | close=327.96 | short 326.83 -> 326.96, long 326.89 -> 326.92
+2026-12-17 11:15:27 EST INFO AAPL: open trade: SHORT 12 shares
+2026-12-17 11:15:27 EST INFO AAPL: Signal reversed: closing the short trade, then going long.
+2026-12-17 11:15:27 EST INFO Closed SHORT trade of 12 AAPL: signal reversed
+2026-12-17 11:15:31 EST INFO AAPL: opened UP bet (LONG): bought 12 shares at about 327.86 (~$3,934) | target 331.14 (about +$39), stop 326.22 (about -$20) | bet 2 of 3 today | id=1541b969-84bf-42e3-a6e6-3a9c205a72ec status=pending_new
+2026-12-17 11:15:32 EST INFO MSFT: No crossover at bar 2026-12-17 11:10 | close=439.35 | short 436.65 -> 436.89, long 429.38 -> 429.70
+2026-12-17 11:15:32 EST INFO NVDA: No crossover at bar 2026-12-17 11:10 | close=135.02 | short 133.62 -> 133.78, long 127.01 -> 127.30
+2026-12-17 11:15:32 EST INFO AMZN: No crossover at bar 2026-12-17 11:10 | close=257.76 | short 257.60 -> 257.77, long 252.94 -> 253.12
+2026-12-17 11:15:33 EST INFO GOOGL: No crossover at bar 2026-12-17 11:10 | close=277.83 | short 275.87 -> 276.19, long 269.80 -> 270.09
+2026-12-17 11:15:33 EST INFO META: No crossover at bar 2026-12-17 11:10 | close=702.29 | short 701.70 -> 702.33, long 686.39 -> 687.11
+2026-12-17 11:15:33 EST INFO TSLA: No crossover at bar 2026-12-17 11:10 | close=377.13 | short 377.24 -> 377.40, long 370.90 -> 371.17
