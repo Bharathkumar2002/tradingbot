@@ -777,3 +777,18 @@
 2026-12-17 15:05:52 EST INFO GOOGL: No crossover at bar 2026-12-17 15:00 | close=280.33 | short 279.62 -> 279.71, long 278.70 -> 278.75
 2026-12-17 15:05:52 EST INFO META: No crossover at bar 2026-12-17 15:00 | close=704.22 | short 706.69 -> 706.50, long 706.15 -> 706.23
 2026-12-17 15:05:52 EST INFO TSLA: No crossover at bar 2026-12-17 15:00 | close=375.81 | short 375.16 -> 375.08, long 376.14 -> 376.14
+2026-12-17 15:10:25 EST INFO Connecting to Alpaca (paper account)
+2026-12-17 15:10:25 EST INFO Checking 7 stocks (5-min bars, 20-bar vs 50-bar average): AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA
+2026-12-17 15:10:25 EST INFO AAPL: SELL: short MA crossed BELOW long MA at bar 2026-12-17 15:05 | close=328.31 | short 328.85 -> 328.79, long 328.81 -> 328.84
+2026-12-17 15:10:25 EST INFO AAPL: open trade: LONG 12 shares
+2026-12-17 15:10:25 EST INFO AAPL: Signal reversed: closing the long trade, then going short.
+2026-12-17 15:10:26 EST INFO Closed LONG trade of 12 AAPL: signal reversed
+2026-12-17 15:10:27 EST INFO AAPL: daily limit reached (3 of 3 bets). Skipping.
+2026-12-17 15:10:27 EST INFO MSFT: No crossover at bar 2026-12-17 15:05 | close=440.80 | short 440.15 -> 440.14, long 440.32 -> 440.37
+2026-12-17 15:10:27 EST INFO NVDA: No crossover at bar 2026-12-17 15:05 | close=138.06 | short 137.77 -> 137.76, long 136.64 -> 136.72
+2026-12-17 15:10:27 EST INFO AMZN: No crossover at bar 2026-12-17 15:05 | close=260.07 | short 259.32 -> 259.38, long 259.08 -> 259.14
+2026-12-17 15:10:27 EST INFO GOOGL: No crossover at bar 2026-12-17 15:05 | close=280.25 | short 279.71 -> 279.79, long 278.75 -> 278.81
+2026-12-17 15:10:28 EST INFO META: SELL: short MA crossed BELOW long MA at bar 2026-12-17 15:05 | close=704.58 | short 706.50 -> 706.32, long 706.23 -> 706.33
+2026-12-17 15:10:28 EST INFO META: Going short.
+2026-12-17 15:10:28 EST INFO META: daily limit reached (3 of 3 bets). Skipping.
+2026-12-17 15:10:28 EST INFO TSLA: No crossover at bar 2026-12-17 15:05 | close=376.20 | short 375.08 -> 375.03, long 376.14 -> 376.16
