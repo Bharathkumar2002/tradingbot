@@ -18,3 +18,18 @@
 2026-12-21 09:35:25 EST INFO GOOGL: No crossover at bar 2026-12-21 09:30 | close=295.96 | short 282.82 -> 283.48, long 282.50 -> 282.78
 2026-12-21 09:35:25 EST INFO META: No crossover at bar 2026-12-21 09:30 | close=725.87 | short 713.48 -> 714.10, long 713.85 -> 714.12
 2026-12-21 09:35:26 EST INFO TSLA: No crossover at bar 2026-12-21 09:30 | close=402.17 | short 389.24 -> 389.92, long 389.82 -> 390.04
+2026-12-21 09:40:31 EST INFO Connecting to Alpaca (paper account)
+2026-12-21 09:40:32 EST INFO Checking 7 stocks (5-min bars, 20-bar vs 50-bar average): AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA
+2026-12-21 09:40:32 EST INFO AAPL: No crossover at bar 2026-12-21 09:35 | close=339.90 | short 337.79 -> 337.88, long 337.67 -> 337.72
+2026-12-21 09:40:32 EST INFO MSFT: No crossover at bar 2026-12-21 09:35 | close=460.62 | short 452.98 -> 453.44, long 450.71 -> 450.93
+2026-12-21 09:40:33 EST INFO NVDA: No crossover at bar 2026-12-21 09:35 | close=141.72 | short 140.11 -> 140.23, long 139.48 -> 139.55
+2026-12-21 09:40:33 EST INFO AMZN: BUY: short MA crossed ABOVE long MA at bar 2026-12-21 09:35 | close=268.79 | short 265.83 -> 265.95, long 265.88 -> 265.94
+2026-12-21 09:40:33 EST INFO AMZN: Going long.
+2026-12-21 09:40:33 EST INFO AMZN: opened UP bet (LONG): bought 14 shares at about 269.32 (~$3,770) | target 272.01 (about +$38), stop 267.97 (about -$19) | bet 1 of 3 today | id=9ed0ce04-ae7c-49af-ba1b-f30617ee623c status=pending_new
+2026-12-21 09:40:33 EST INFO GOOGL: No crossover at bar 2026-12-21 09:35 | close=294.07 | short 283.48 -> 284.03, long 282.78 -> 283.04
+2026-12-21 09:40:33 EST INFO META: BUY: short MA crossed ABOVE long MA at bar 2026-12-21 09:35 | close=725.80 | short 714.10 -> 714.70, long 714.12 -> 714.38
+2026-12-21 09:40:33 EST INFO META: Going long.
+2026-12-21 09:40:34 EST INFO META: opened UP bet (LONG): bought 5 shares at about 727.73 (~$3,639) | target 735.00 (about +$36), stop 724.09 (about -$18) | bet 2 of 3 today | id=188c6ef9-d1f1-4f9e-be8a-6fdbb864ccf2 status=pending_new
+2026-12-21 09:40:34 EST INFO TSLA: BUY: short MA crossed ABOVE long MA at bar 2026-12-21 09:35 | close=399.76 | short 389.92 -> 390.46, long 390.04 -> 390.22
+2026-12-21 09:40:34 EST INFO TSLA: Going long.
+2026-12-21 09:40:34 EST INFO TSLA: opened UP bet (LONG): bought 9 shares at about 400.18 (~$3,602) | target 404.18 (about +$36), stop 398.18 (about -$18) | bet 3 of 3 today | id=9f35dc7c-dc4d-4ee1-aaf3-b5dc799d991f status=pending_new
