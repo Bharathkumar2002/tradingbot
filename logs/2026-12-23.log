@@ -1,0 +1,41 @@
+2026-12-23 09:30:30 EST INFO Connecting to Alpaca (paper account)
+2026-12-23 09:30:30 EST INFO Checking 7 stocks (5-min bars, 20-bar vs 50-bar average): AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA
+2026-12-23 09:30:31 EST INFO AAPL: No crossover at bar 2026-12-22 15:55 | close=341.62 | short 341.65 -> 341.65, long 341.57 -> 341.57
+2026-12-23 09:30:31 EST INFO MSFT: No crossover at bar 2026-12-22 15:55 | close=458.79 | short 457.35 -> 457.41, long 457.22 -> 457.26
+2026-12-23 09:30:31 EST INFO NVDA: No crossover at bar 2026-12-22 15:55 | close=134.91 | short 135.16 -> 135.13, long 135.02 -> 135.01
+2026-12-23 09:30:34 EST ERROR NVDA: check failed; will try again next check.
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/alpaca/common/rest.py", line 201, in _one_request
+    response.raise_for_status()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 500 Server Error: Internal Server Error for url: https://paper-api.alpaca.markets/v2/positions/NVDA
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/tradingbot/tradingbot/bot.py", line 376, in run_once
+    if client is not None and act_on_signal(client, data, cfg, symbol, signal, used):
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/tradingbot/tradingbot/bot.py", line 324, in act_on_signal
+    position, qty = current_position(client, symbol)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/tradingbot/tradingbot/bot.py", line 196, in current_position
+    pos = client.get_open_position(symbol)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/alpaca/trading/client.py", line 264, in get_open_position
+    response = self.get(f"/positions/{symbol_or_asset_id}")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/alpaca/common/rest.py", line 228, in get
+    return self._request("GET", path, data, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/alpaca/common/rest.py", line 131, in _request
+    return self._one_request(method, url, opts, retry)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/alpaca/common/rest.py", line 210, in _one_request
+    raise APIError(error, http_error)
+alpaca.common.exceptions.APIError: {"code":50010000,"message":"internal server error occurred"}
+2026-12-23 09:30:34 EST INFO AMZN: No crossover at bar 2026-12-22 15:55 | close=272.80 | short 272.07 -> 272.12, long 271.58 -> 271.61
+2026-12-23 09:30:36 EST INFO GOOGL: No crossover at bar 2026-12-22 15:55 | close=289.80 | short 289.38 -> 289.40, long 288.71 -> 288.74
+2026-12-23 09:30:38 EST INFO META: No crossover at bar 2026-12-22 15:55 | close=731.92 | short 732.17 -> 732.10, long 732.87 -> 732.84
+2026-12-23 09:30:38 EST INFO TSLA: No crossover at bar 2026-12-22 15:55 | close=392.13 | short 391.85 -> 391.83, long 390.80 -> 390.84
