@@ -889,3 +889,5 @@ alpaca.common.exceptions.APIError: {"code":50010000,"message":"internal server e
 2026-12-23 15:45:35 EST INFO GOOGL: No crossover at bar 2026-12-23 15:40 | close=288.90 | short 289.01 -> 289.01, long 288.68 -> 288.70
 2026-12-23 15:45:35 EST INFO META: No crossover at bar 2026-12-23 15:40 | close=729.61 | short 730.52 -> 730.43, long 729.96 -> 730.06
 2026-12-23 15:45:35 EST INFO TSLA: No crossover at bar 2026-12-23 15:40 | close=393.61 | short 393.61 -> 393.60, long 393.19 -> 393.21
+2026-12-23 15:50:39 EST INFO Connecting to Alpaca (paper account)
+2026-12-23 15:50:39 EST INFO Market closes at 16:00. Closing any open bets; no new ones today.
