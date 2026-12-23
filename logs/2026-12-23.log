@@ -152,3 +152,16 @@ alpaca.common.exceptions.APIError: {"code":50010000,"message":"internal server e
 2026-12-23 10:25:31 EST INFO TSLA: No crossover at bar 2026-12-23 10:20 | close=386.48 | short 389.44 -> 389.21, long 390.51 -> 390.45
 2026-12-23 10:25:31 EST INFO TSLA: open trade: SHORT 10 shares
 2026-12-23 10:25:31 EST INFO TSLA: No signal.
+2026-12-23 10:30:26 EST INFO Connecting to Alpaca (paper account)
+2026-12-23 10:30:26 EST INFO Checking 7 stocks (5-min bars, 20-bar vs 50-bar average): AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA
+2026-12-23 10:30:27 EST INFO AAPL: No crossover at bar 2026-12-23 10:25 | close=341.13 | short 341.88 -> 341.86, long 341.71 -> 341.71
+2026-12-23 10:30:27 EST INFO MSFT: SELL: short MA crossed BELOW long MA at bar 2026-12-23 10:25 | close=454.99 | short 457.65 -> 457.55, long 457.60 -> 457.57
+2026-12-23 10:30:27 EST INFO MSFT: Going short.
+2026-12-23 10:30:28 EST INFO MSFT: opened DOWN bet (SHORT): sold short 8 shares at about 455.37 (~$3,643) | target 450.82 (about +$36), stop 457.65 (about -$18) | bet 2 of 3 today | id=fbda8ff0-5129-4f2a-beb8-31080a42ebea status=pending_new
+2026-12-23 10:30:28 EST INFO NVDA: No crossover at bar 2026-12-23 10:25 | close=135.57 | short 135.31 -> 135.34, long 135.23 -> 135.25
+2026-12-23 10:30:29 EST INFO AMZN: No crossover at bar 2026-12-23 10:25 | close=271.02 | short 272.21 -> 272.17, long 271.90 -> 271.90
+2026-12-23 10:30:29 EST INFO GOOGL: No crossover at bar 2026-12-23 10:25 | close=287.83 | short 289.21 -> 289.15, long 289.08 -> 289.08
+2026-12-23 10:30:29 EST INFO META: No crossover at bar 2026-12-23 10:25 | close=727.65 | short 731.16 -> 731.01, long 732.56 -> 732.43
+2026-12-23 10:30:29 EST INFO TSLA: No crossover at bar 2026-12-23 10:25 | close=386.90 | short 389.21 -> 389.01, long 390.45 -> 390.40
+2026-12-23 10:30:30 EST INFO TSLA: open trade: SHORT 10 shares
+2026-12-23 10:30:30 EST INFO TSLA: No signal.
