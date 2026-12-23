@@ -835,3 +835,12 @@ alpaca.common.exceptions.APIError: {"code":50010000,"message":"internal server e
 2026-12-23 15:15:31 EST INFO GOOGL: No crossover at bar 2026-12-23 15:10 | close=289.02 | short 288.97 -> 288.98, long 288.54 -> 288.57
 2026-12-23 15:15:31 EST INFO META: No crossover at bar 2026-12-23 15:10 | close=730.12 | short 730.57 -> 730.61, long 729.28 -> 729.38
 2026-12-23 15:15:31 EST INFO TSLA: No crossover at bar 2026-12-23 15:10 | close=393.18 | short 393.75 -> 393.71, long 392.95 -> 392.98
+2026-12-23 15:20:27 EST INFO Connecting to Alpaca (paper account)
+2026-12-23 15:20:27 EST INFO Checking 7 stocks (5-min bars, 20-bar vs 50-bar average): AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA
+2026-12-23 15:20:27 EST INFO AAPL: No crossover at bar 2026-12-23 15:15 | close=342.26 | short 342.70 -> 342.69, long 342.09 -> 342.11
+2026-12-23 15:20:27 EST INFO MSFT: No crossover at bar 2026-12-23 15:15 | close=459.21 | short 458.84 -> 458.88, long 458.15 -> 458.22
+2026-12-23 15:20:27 EST INFO NVDA: No crossover at bar 2026-12-23 15:15 | close=139.76 | short 139.13 -> 139.18, long 137.80 -> 137.88
+2026-12-23 15:20:27 EST INFO AMZN: No crossover at bar 2026-12-23 15:15 | close=272.40 | short 272.29 -> 272.31, long 271.66 -> 271.70
+2026-12-23 15:20:27 EST INFO GOOGL: No crossover at bar 2026-12-23 15:15 | close=289.03 | short 288.98 -> 288.99, long 288.57 -> 288.60
+2026-12-23 15:20:27 EST INFO META: No crossover at bar 2026-12-23 15:15 | close=730.62 | short 730.61 -> 730.66, long 729.38 -> 729.50
+2026-12-23 15:20:27 EST INFO TSLA: No crossover at bar 2026-12-23 15:15 | close=393.04 | short 393.71 -> 393.68, long 392.98 -> 393.01
