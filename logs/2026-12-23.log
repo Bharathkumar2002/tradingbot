@@ -232,3 +232,20 @@ alpaca.common.exceptions.APIError: {"code":50010000,"message":"internal server e
 2026-12-23 10:55:24 EST INFO GOOGL: No signal.
 2026-12-23 10:55:24 EST INFO META: No crossover at bar 2026-12-23 10:50 | close=725.88 | short 730.35 -> 730.03, long 731.92 -> 731.77
 2026-12-23 10:55:25 EST INFO TSLA: No crossover at bar 2026-12-23 10:50 | close=390.85 | short 388.53 -> 388.45, long 390.40 -> 390.42
+2026-12-23 11:00:34 EST INFO Connecting to Alpaca (paper account)
+2026-12-23 11:00:34 EST INFO Checking 7 stocks (5-min bars, 20-bar vs 50-bar average): AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA
+2026-12-23 11:00:34 EST INFO AAPL: SELL: short MA crossed BELOW long MA at bar 2026-12-23 10:55 | close=340.71 | short 341.77 -> 341.71, long 341.73 -> 341.72
+2026-12-23 11:00:35 EST INFO AAPL: Going short.
+2026-12-23 11:00:35 EST INFO AAPL: daily limit reached (3 of 3 bets). Skipping.
+2026-12-23 11:00:35 EST INFO MSFT: No crossover at bar 2026-12-23 10:55 | close=455.65 | short 457.25 -> 457.16, long 457.48 -> 457.45
+2026-12-23 11:00:35 EST INFO MSFT: open trade: SHORT 8 shares
+2026-12-23 11:00:35 EST INFO MSFT: No signal.
+2026-12-23 11:00:35 EST INFO NVDA: No crossover at bar 2026-12-23 10:55 | close=135.50 | short 135.47 -> 135.49, long 135.33 -> 135.35
+2026-12-23 11:00:36 EST INFO AMZN: SELL: short MA crossed BELOW long MA at bar 2026-12-23 10:50 | close=270.58 | short 271.92 -> 271.84, long 271.90 -> 271.88
+2026-12-23 11:00:36 EST INFO AMZN: Going short.
+2026-12-23 11:00:36 EST INFO AMZN: daily limit reached (3 of 3 bets). Skipping.
+2026-12-23 11:00:36 EST INFO GOOGL: No crossover at bar 2026-12-23 10:55 | close=287.24 | short 288.78 -> 288.67, long 289.09 -> 289.07
+2026-12-23 11:00:36 EST INFO GOOGL: open trade: SHORT 13 shares
+2026-12-23 11:00:36 EST INFO GOOGL: No signal.
+2026-12-23 11:00:36 EST INFO META: No crossover at bar 2026-12-23 10:55 | close=725.83 | short 730.03 -> 729.77, long 731.77 -> 731.61
+2026-12-23 11:00:36 EST INFO TSLA: No crossover at bar 2026-12-23 10:55 | close=390.52 | short 388.45 -> 388.39, long 390.42 -> 390.42
