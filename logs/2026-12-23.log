@@ -625,3 +625,18 @@ alpaca.common.exceptions.APIError: {"code":50010000,"message":"internal server e
 2026-12-23 13:30:51 EST INFO GOOGL: No signal.
 2026-12-23 13:30:51 EST INFO META: No crossover at bar 2026-12-23 13:25 | close=729.74 | short 729.91 -> 730.09, long 728.99 -> 728.96
 2026-12-23 13:30:52 EST INFO TSLA: No crossover at bar 2026-12-23 13:25 | close=393.94 | short 392.69 -> 392.80, long 390.76 -> 390.81
+2026-12-23 13:35:29 EST INFO Connecting to Alpaca (paper account)
+2026-12-23 13:35:29 EST INFO Checking 7 stocks (5-min bars, 20-bar vs 50-bar average): AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA
+2026-12-23 13:35:29 EST INFO AAPL: No crossover at bar 2026-12-23 13:30 | close=342.47 | short 341.86 -> 341.92, long 341.67 -> 341.69
+2026-12-23 13:35:29 EST INFO MSFT: No crossover at bar 2026-12-23 13:30 | close=458.49 | short 457.95 -> 458.01, long 457.43 -> 457.43
+2026-12-23 13:35:29 EST INFO NVDA: No crossover at bar 2026-12-23 13:30 | close=138.83 | short 137.29 -> 137.44, long 136.28 -> 136.36
+2026-12-23 13:35:30 EST INFO AMZN: BUY: short MA crossed ABOVE long MA at bar 2026-12-23 13:25 | close=271.98 | short 271.40 -> 271.46, long 271.41 -> 271.40
+2026-12-23 13:35:30 EST INFO AMZN: Going long.
+2026-12-23 13:35:30 EST INFO AMZN: daily limit reached (3 of 3 bets). Skipping.
+2026-12-23 13:35:30 EST INFO GOOGL: BUY: short MA crossed ABOVE long MA at bar 2026-12-23 13:30 | close=288.88 | short 288.42 -> 288.48, long 288.42 -> 288.41
+2026-12-23 13:35:30 EST INFO GOOGL: open trade: SHORT 13 shares
+2026-12-23 13:35:30 EST INFO GOOGL: Signal reversed: closing the short trade, then going long.
+2026-12-23 13:35:30 EST INFO Closed SHORT trade of 13 GOOGL: signal reversed
+2026-12-23 13:35:31 EST INFO GOOGL: daily limit reached (3 of 3 bets). Skipping.
+2026-12-23 13:35:31 EST INFO META: No crossover at bar 2026-12-23 13:30 | close=729.38 | short 730.09 -> 730.25, long 728.96 -> 728.93
+2026-12-23 13:35:31 EST INFO TSLA: No crossover at bar 2026-12-23 13:30 | close=393.87 | short 392.80 -> 392.94, long 390.81 -> 390.85
