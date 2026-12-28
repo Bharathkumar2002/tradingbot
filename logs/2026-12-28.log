@@ -48,3 +48,18 @@
 2026-12-28 09:45:37 EST INFO META: open trade: SHORT 5 shares
 2026-12-28 09:45:37 EST INFO META: Already in a short trade. Keeping it.
 2026-12-28 09:45:37 EST INFO TSLA: No crossover at bar 2026-12-28 09:40 | close=380.95 | short 393.68 -> 392.99, long 394.30 -> 394.04
+2026-12-28 09:50:33 EST INFO Connecting to Alpaca (paper account)
+2026-12-28 09:50:33 EST INFO Checking 7 stocks (5-min bars, 20-bar vs 50-bar average): AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA
+2026-12-28 09:50:34 EST INFO AAPL: No crossover at bar 2026-12-28 09:45 | close=343.48 | short 344.90 -> 344.84, long 344.42 -> 344.45
+2026-12-28 09:50:34 EST INFO MSFT: No crossover at bar 2026-12-28 09:45 | close=462.36 | short 464.20 -> 464.11, long 463.54 -> 463.61
+2026-12-28 09:50:34 EST INFO NVDA: No crossover at bar 2026-12-28 09:45 | close=138.46 | short 141.57 -> 141.37, long 142.06 -> 142.04
+2026-12-28 09:50:34 EST INFO NVDA: open trade: SHORT 28 shares
+2026-12-28 09:50:34 EST INFO NVDA: No signal.
+2026-12-28 09:50:34 EST INFO AMZN: No crossover at bar 2026-12-28 09:45 | close=272.92 | short 273.54 -> 273.50, long 273.81 -> 273.81
+2026-12-28 09:50:34 EST INFO GOOGL: SELL: short MA crossed BELOW long MA at bar 2026-12-28 09:45 | close=288.14 | short 291.98 -> 291.78, long 291.88 -> 291.87
+2026-12-28 09:50:34 EST INFO GOOGL: Going short.
+2026-12-28 09:50:35 EST INFO GOOGL: opened DOWN bet (SHORT): sold short 13 shares at about 288.00 (~$3,744) | target 285.12 (about +$37), stop 289.44 (about -$19) | bet 3 of 3 today | id=9093a435-989a-4c9b-9000-611692361a6d status=pending_new
+2026-12-28 09:50:35 EST INFO META: No crossover at bar 2026-12-28 09:45 | close=726.31 | short 734.95 -> 734.39, long 736.52 -> 736.45
+2026-12-28 09:50:35 EST INFO META: open trade: SHORT 5 shares
+2026-12-28 09:50:35 EST INFO META: No signal.
+2026-12-28 09:50:35 EST INFO TSLA: No crossover at bar 2026-12-28 09:45 | close=381.29 | short 392.99 -> 392.33, long 394.04 -> 393.79
