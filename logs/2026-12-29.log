@@ -697,3 +697,17 @@
 2026-12-29 14:10:39 EST INFO GOOGL: No crossover at bar 2026-12-29 14:05 | close=285.47 | short 285.94 -> 285.88, long 286.41 -> 286.35
 2026-12-29 14:10:39 EST INFO META: No crossover at bar 2026-12-29 14:05 | close=722.33 | short 723.35 -> 723.27, long 725.04 -> 724.95
 2026-12-29 14:10:39 EST INFO TSLA: No crossover at bar 2026-12-29 14:05 | close=383.80 | short 384.75 -> 384.67, long 385.62 -> 385.52
+2026-12-29 14:15:40 EST INFO Connecting to Alpaca (paper account)
+2026-12-29 14:15:40 EST INFO Checking 7 stocks (5-min bars, 20-bar vs 50-bar average): AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA
+2026-12-29 14:15:40 EST INFO AAPL: No crossover at bar 2026-12-29 14:10 | close=343.45 | short 342.91 -> 342.98, long 343.27 -> 343.26
+2026-12-29 14:15:40 EST INFO MSFT: No crossover at bar 2026-12-29 14:10 | close=460.78 | short 460.05 -> 460.10, long 460.93 -> 460.92
+2026-12-29 14:15:40 EST INFO NVDA: No crossover at bar 2026-12-29 14:10 | close=139.56 | short 140.00 -> 139.95, long 140.68 -> 140.64
+2026-12-29 14:15:41 EST INFO AMZN: BUY: short MA crossed ABOVE long MA at bar 2026-12-29 14:10 | close=273.52 | short 272.98 -> 273.01, long 273.01 -> 273.00
+2026-12-29 14:15:41 EST INFO AMZN: open trade: SHORT 14 shares
+2026-12-29 14:15:41 EST INFO AMZN: Signal reversed: closing the short trade, then going long.
+2026-12-29 14:15:41 EST INFO Waiting for target/stop orders to cancel ({"available":"0","code":40310000,"existing_qty":"14","held_for_orders":"14","message":"insufficient qty available for order (requested: 14, available: 0)","symbol":"AMZN"})
+2026-12-29 14:15:42 EST INFO Closed SHORT trade of 14 AMZN: signal reversed
+2026-12-29 14:15:44 EST INFO AMZN: daily limit reached (3 of 3 bets). Skipping.
+2026-12-29 14:15:44 EST INFO GOOGL: No crossover at bar 2026-12-29 14:10 | close=285.15 | short 285.88 -> 285.81, long 286.35 -> 286.29
+2026-12-29 14:15:44 EST INFO META: No crossover at bar 2026-12-29 14:10 | close=721.96 | short 723.27 -> 723.18, long 724.95 -> 724.84
+2026-12-29 14:15:44 EST INFO TSLA: No crossover at bar 2026-12-29 14:10 | close=383.56 | short 384.67 -> 384.58, long 385.52 -> 385.41
