@@ -813,3 +813,5 @@
 2026-12-31 15:45:49 EST INFO TSLA: No crossover at bar 2026-12-31 15:40 | close=391.39 | short 389.10 -> 389.29, long 387.51 -> 387.66
 2026-12-31 15:50:23 EST INFO Connecting to Alpaca (paper account)
 2026-12-31 15:50:23 EST INFO Market closes at 16:00. Closing any open bets; no new ones today.
+2026-12-31 15:55:30 EST INFO Connecting to Alpaca (paper account)
+2026-12-31 15:55:31 EST INFO Market closes at 16:00. Closing any open bets; no new ones today.
