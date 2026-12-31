@@ -811,3 +811,5 @@
 2026-12-31 15:45:49 EST INFO GOOGL: No crossover at bar 2026-12-31 15:40 | close=280.41 | short 280.09 -> 280.14, long 279.28 -> 279.30
 2026-12-31 15:45:49 EST INFO META: No crossover at bar 2026-12-31 15:40 | close=697.54 | short 698.63 -> 698.67, long 696.55 -> 696.58
 2026-12-31 15:45:49 EST INFO TSLA: No crossover at bar 2026-12-31 15:40 | close=391.39 | short 389.10 -> 389.29, long 387.51 -> 387.66
+2026-12-31 15:50:23 EST INFO Connecting to Alpaca (paper account)
+2026-12-31 15:50:23 EST INFO Market closes at 16:00. Closing any open bets; no new ones today.
