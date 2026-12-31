@@ -95,3 +95,18 @@
 2026-12-31 10:10:27 EST INFO GOOGL: No signal.
 2026-12-31 10:10:27 EST INFO META: No crossover at bar 2026-12-31 10:05 | close=699.67 | short 701.55 -> 701.46, long 702.23 -> 702.10
 2026-12-31 10:10:27 EST INFO TSLA: No crossover at bar 2026-12-31 10:05 | close=387.93 | short 386.32 -> 386.47, long 384.78 -> 384.85
+2026-12-31 10:15:29 EST INFO Connecting to Alpaca (paper account)
+2026-12-31 10:15:29 EST INFO Checking 7 stocks (5-min bars, 20-bar vs 50-bar average): AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA
+2026-12-31 10:15:30 EST INFO AAPL: BUY: short MA crossed ABOVE long MA at bar 2026-12-31 10:10 | close=338.72 | short 338.78 -> 338.78, long 338.80 -> 338.78
+2026-12-31 10:15:30 EST INFO AAPL: Going long.
+2026-12-31 10:15:30 EST INFO AAPL: opened UP bet (LONG): bought 11 shares at about 338.65 (~$3,725) | target 342.04 (about +$37), stop 336.96 (about -$19) | bet 2 of 3 today | id=6a3d2019-7cae-4401-917e-3671c5dad343 status=pending_new
+2026-12-31 10:15:30 EST INFO MSFT: BUY: short MA crossed ABOVE long MA at bar 2026-12-31 10:10 | close=459.31 | short 460.13 -> 460.12, long 460.13 -> 460.06
+2026-12-31 10:15:30 EST INFO MSFT: Going long.
+2026-12-31 10:15:30 EST INFO MSFT: opened UP bet (LONG): bought 8 shares at about 459.21 (~$3,674) | target 463.81 (about +$37), stop 456.92 (about -$18) | bet 3 of 3 today | id=97a6e7d5-2b6e-4060-afef-ff947227edcf status=pending_new
+2026-12-31 10:15:30 EST INFO NVDA: No crossover at bar 2026-12-31 10:10 | close=136.18 | short 136.13 -> 136.14, long 136.23 -> 136.22
+2026-12-31 10:15:30 EST INFO AMZN: No crossover at bar 2026-12-31 10:10 | close=270.00 | short 270.62 -> 270.58, long 271.02 -> 270.96
+2026-12-31 10:15:31 EST INFO GOOGL: No crossover at bar 2026-12-31 10:10 | close=280.98 | short 281.34 -> 281.34, long 281.13 -> 281.11
+2026-12-31 10:15:31 EST INFO GOOGL: open trade: LONG 14 shares
+2026-12-31 10:15:31 EST INFO GOOGL: No signal.
+2026-12-31 10:15:31 EST INFO META: No crossover at bar 2026-12-31 10:10 | close=700.55 | short 701.46 -> 701.44, long 702.10 -> 702.00
+2026-12-31 10:15:31 EST INFO TSLA: No crossover at bar 2026-12-31 10:10 | close=387.38 | short 386.47 -> 386.62, long 384.85 -> 384.91
